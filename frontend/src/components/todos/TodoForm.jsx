@@ -100,17 +100,24 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
         </div>
 
         <div className="col-span-2 lg:col-span-3">
-          <Field label="Description" id="todo-description">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="todo-description"
+              className="block text-sm font-medium text-slate-300"
+            >
+              Description
+            </label>
+
             <textarea
               id="todo-description"
-              className={`${inputClass} h-10 min-h-10 resize-y`}
+              className={`${inputClass} h-10 min-h-10 resize-none`}
               rows={1}
               maxLength={2000}
               placeholder="Optional details"
               value={values.description}
               onChange={change("description")}
             />
-          </Field>
+          </div>
         </div>
 
         <div className="min-w-0 lg:col-span-2">
