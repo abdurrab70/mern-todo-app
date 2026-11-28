@@ -121,7 +121,7 @@ export default function TodoItem({
           onEdit(todo);
         }
       }}
-      className="group flex min-w-0 gap-3 border-t border-slate-100 px-4 py-3 transition hover:bg-slate-50/70 sm:px-6 dark:border-slate-800 dark:hover:bg-slate-800/40"
+      className="group flex min-w-0 gap-2.5 border-t border-white/[.07] px-3 py-3 transition-colors hover:bg-slate-800/30 sm:gap-3 sm:px-4 sm:py-3.5"
     >
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -130,29 +130,29 @@ export default function TodoItem({
           </span> */}
 
           <span
-            className={`rounded-full px-2.5 py-1 text-xs font-medium ${priorityStyle[todo.priority]}`}
+            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-xs ${priorityStyle[todo.priority]}`}
           >
             {todo.priority}
           </span>
 
           <span
-            className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusStyle[todo.status]}`}
+            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-xs ${statusStyle[todo.status]}`}
           >
             {todo.status}
           </span>
         </div>
 
-        <h3 className="mt-2 break-words text-base font-semibold text-slate-800 dark:text-slate-100">
+        <h3 className="mt-1.5 break-words text-sm font-semibold leading-5 text-slate-100 sm:mt-2 sm:text-base sm:leading-6">
           {todo.title}
         </h3>
 
         {todo.description && (
-          <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-slate-500 dark:text-slate-400">
+          <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
             {todo.description}
           </p>
         )}
 
-        <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
+        <p className="mt-1.5 text-[10px] text-slate-500 sm:mt-2 sm:text-xs">
           Created{" "}
           {new Date(todo.createdAt).toLocaleDateString(undefined, {
             year: "numeric",
@@ -174,7 +174,7 @@ export default function TodoItem({
           aria-label={`Actions for ${todo.title}`}
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
-          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-moss dark:hover:bg-slate-800"
+          className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-slate-700/70 hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 sm:h-10 sm:w-10"
         >
           <MoreHorizontal size={20} />
         </button>
@@ -190,7 +190,7 @@ export default function TodoItem({
               bg-[#20202e] p-2 shadow-xl
               transition duration-150 ease-out
               motion-reduce:transition-none
-              ${alignLeft ? "right-0" : "right-0"}
+              ${alignLeft ? "left-0" : "right-0"}
               ${
                 placement === "top"
                   ? "bottom-11 origin-bottom-right"
@@ -211,7 +211,7 @@ export default function TodoItem({
                 setOpen(false);
                 onEdit(todo);
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-slate-200 hover:bg-slate-800"
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-slate-200 transition-colors hover:bg-slate-700/70"
             >
               <Pencil size={15} />
               Edit todo
@@ -261,7 +261,7 @@ export default function TodoItem({
                 setOpen(false);
                 onDelete(todo);
               }}
-              className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-rose-300 hover:bg-slate-800"
+              className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-rose-300 transition-colors hover:bg-slate-700/70"
             >
               <Trash2 size={15} />
               Delete todo

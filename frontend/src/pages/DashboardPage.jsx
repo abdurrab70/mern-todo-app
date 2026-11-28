@@ -152,23 +152,23 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#161b22] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#151b24] text-slate-100">
       <Header />
 
-      <main className="mx-auto max-w-7xl space-y-5 px-4 pb-12 pt-7 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-4 px-3 pb-8 pt-4 sm:space-y-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8">
         {/* Dashboard Heading */}
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:items-end sm:gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#e6edf3] sm:text-3xl">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
               Dashboard
             </h1>
 
-            <p className="mt-1 text-md text-[#8b949e]">
+            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
               Welcome back, {user.username}.
             </p>
           </div>
 
-          <p className="text-xs font-medium text-[#8b949e]">
+          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
               month: "short",
