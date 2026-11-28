@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from "react";
+import { Plus, Check, X } from "lucide-react";
+import {
+  Field,
+  inputClass,
+  buttonClass,
+  secondaryClass,
+  Spinner,
+} from "../common/Controls";
+const blank = {
+  title: "",
+  description: "",
+  priority: "Medium",
+  status: "Pending",
+};
+export default function TodoForm({ editing, onCancel, onSave, busy }) {
+  const [values, setValues] = useState(blank);
+  const input = useRef(null);
+  useEffect(() => {
+    if (editing) {
+      setValues({
+        title: editing.title,
+        description: editing.description || "",
+        priority: editing.priority,
+        status: editing.status,
+      });
+      input.current?.focus();
+    } else setValues(blank);
+  }, [editing]);
+  const change = (key) => (e) =>
+    setValues((v) => ({ ...v, [key]: e.target.value }));
+  async function submit(e) {
+    e.preventDefault();
+    if (!values.title.trim()) {
+      input.current?.focus();
+      return;
+    }
+    const saved = await onSave({
+      ...values,
+      title: values.title.trim(),
+      description: values.description.trim(),
+    });
+    if (saved) setValues(blank);
+  }
+  return (
+    <section
+      id="todo-form"
+      className="scroll-mt-3 rounded-xl border border-white/[.07] bg-[#1c1c29] p-4"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold text-slate-100">
+          {editing ? `Edit ${editing.serialId}` : "Add a todo"}
+        </h2>
+        {editing && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className={`${secondaryClass} !min-h-8 !px-2 !py-1`}
+          >
+            <X size={14} />
+            Cancel
+          </button>
+        )}
+      </div>
+      <form
+        onSubmit={submit}
+        className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end"
+      >
+        <div className="lg:col-span-3">
+          <Field label="Title" id="todo-title">
+            <input
+              ref={input}
+              id="todo-title"
+              className={inputClass}
+              value={values.title}
+              onChange={change("title")}
+              placeholder="What needs doing?"
+              maxLength={160}
+              required
+            />
+          </Field>
+        </div>
+        <div className="lg:col-span-3">
+          <Field label="Description" id="todo-description">
+            <textarea
+              id="todo-description"
+              className={`${inputClass} h-10 min-h-10 resize-y`}
+              rows={1}
+              maxLength={2000}
+              placeholder="Optional details"
+              value={values.description}
+              onChange={change("description")}
+            />
+          </Field>
+        </div>
+        <div className="lg:col-span-2">
+          <Field label="Priority" id="todo-priority">
+            <select
+              id="todo-priority"
+              className={inputClass}
+              value={values.priority}
+              onChange={change("priority")}
+            >
+              {["Low", "Medium", "High", "Urgent"].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </Field>
+        </div>
+        <div className="lg:col-span-2">
+          <Field label="Status" id="todo-status">
+            <select
+              id="todo-status"
+              className={inputClass}
+              value={values.status}
+              onChange={change("status")}
+            >
+              {["Pending", "In Progress", "Done"].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </Field>
+        </div>
+        <div className="sm:col-span-2 lg:col-span-2">
+          <button
+            type="submit"
+            disabled={busy}
+            aria-label={editing ? "Update todo" : "Create todo"}
+            className={`${buttonClass} w-full`}
+          >
+            {busy ? (
+              <Spinner />
+            ) : editing ? (
+              <Check size={17} />
+            ) : (
+              <Plus size={17} />
+            )}
+            <span>{editing ? "Update" : "Create"}</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+}

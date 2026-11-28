@@ -1,0 +1,16 @@
+import { body,query } from 'express-validator';
+import { usernameError } from '../utils/username.js';
+import { passwordIsStrong, validRecoveryCode } from '../utils/security.js';
+const username = () => body('username').isString().bail().trim().isLength({ min: 3, max: 32 }).withMessage('Username must be 3 to 32 characters.').bail().matches(/^[A-Za-z0-9_.-]+$/).withMessage('Username can contain letters, numbers, dots, underscores and hyphens only.').bail().toLowerCase();
+const password = field => body(field).custom(passwordIsStrong).withMessage('Password must be at least 6 characters and no more than 72 UTF-8 bytes.');
+const validNewUsername = value => { const error = usernameError(value); if (error) throw new Error(error); return true; };
+const registrationUsername = () => body('username').custom(validNewUsername).bail().trim().toLowerCase();
+export const availabilityValidation = [query('username').custom(validNewUsername).bail().trim().toLowerCase()];
+const current = () => body('currentPassword').isString().bail().isLength({ min: 1, max: 72 }).bail().custom(s => Buffer.byteLength(s, 'utf8') <= 72).withMessage('Enter your current password.');
+export const registerValidation = [registrationUsername(), password('password'), body('confirmPassword').custom((v,{req}) => v === req.body.password).withMessage('Passwords do not match.')];
+const loginError = 'Invalid credentials. Please check your username or password.';
+export const loginValidation = [body('username').isString().withMessage(loginError).bail().trim().isLength({ min: 1, max: 32 }).withMessage(loginError).bail().toLowerCase(), body('password').isString().withMessage(loginError).bail().isLength({ min: 1, max: 72 }).withMessage(loginError).bail().custom(s => Buffer.byteLength(s, 'utf8') <= 72).withMessage(loginError), body('remember').optional().isBoolean()];
+export const forgotValidation = [username()];
+export const resetValidation = [username(),body('recoveryCode').custom(validRecoveryCode).withMessage('Enter a valid recovery code.'),password('newPassword'),body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];
+export const passwordValidation = [current(), password('newPassword'), body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];
+export const rotateValidation = [current()];

@@ -1,0 +1,287 @@
+import {
+  BookOpen,
+  CheckCircle2,
+  CircleHelp,
+  Filter,
+  KeyRound,
+  LayoutDashboard,
+  ListChecks,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+} from "lucide-react";
+
+import Header from "../components/layout/Header";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+const sections = [
+  {
+    id: "getting-started",
+    title: "Getting started",
+    icon: LayoutDashboard,
+    content: (
+      <>
+        <p>
+          Create an account with a username and password. Save the recovery code
+          shown after registration, then continue to your dashboard. To return
+          later, sign in with your username and password.
+        </p>
+        <p>
+          To sign out, open your profile menu in the top-right corner and select{" "}
+          <strong>Sign out</strong>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "creating",
+    title: "Creating a todo",
+    icon: Plus,
+    content: (
+      <>
+        <p>
+          In <strong>Add a todo</strong>, enter a title and an optional
+          description. Choose a priority and status, then select the plus button
+          to create it.
+        </p>
+        <p>
+          New items default to Medium priority and Pending status. Each one
+          receives a unique ID such as <strong>TODO-0001</strong>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "priority",
+    title: "Understanding priority",
+    icon: ListChecks,
+    content: (
+      <ul>
+        <li>
+          <strong>Low:</strong> Tasks that are not urgent.
+        </li>
+        <li>
+          <strong>Medium:</strong> Normal everyday tasks.
+        </li>
+        <li>
+          <strong>High:</strong> Important tasks that need attention soon.
+        </li>
+        <li>
+          <strong>Urgent:</strong> Tasks requiring immediate attention.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "status",
+    title: "Understanding status",
+    icon: CheckCircle2,
+    content: (
+      <ul>
+        <li>
+          <strong>Pending:</strong> The task has not started.
+        </li>
+        <li>
+          <strong>In Progress:</strong> The task is currently being worked on.
+        </li>
+        <li>
+          <strong>Done:</strong> The task has been completed.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "editing",
+    title: "Editing todos",
+    icon: Pencil,
+    content: (
+      <>
+        <p>
+          Double-click a todo to load its existing details into the form. Change
+          any field, then select <strong>Update todo</strong>. Select{" "}
+          <strong>Cancel edit</strong> to return to creating a new item.
+        </p>
+        <p>On touch devices, use the three-dot menu and select Edit instead.</p>
+      </>
+    ),
+  },
+  {
+    id: "actions",
+    title: "The three-dot menu",
+    icon: MoreHorizontal,
+    content: (
+      <p>
+        Open the three-dot button beside a todo to edit it, change its status or
+        priority, or delete it. Deletion requires confirmation and cannot be
+        undone.
+      </p>
+    ),
+  },
+  {
+    id: "filters",
+    title: "Search and filters",
+    icon: Filter,
+    content: (
+      <>
+        <p>
+          Search by title, description or ID. Combine your search with the
+          priority and status filters, then sort newest or oldest first. Select
+          Clear to reset search, priority, status, sorting and the current page.
+        </p>
+        <p>Use the page controls at the bottom to browse longer lists.</p>
+      </>
+    ),
+  },
+  {
+    id: "statistics",
+    title: "Dashboard statistics",
+    icon: LayoutDashboard,
+    content: (
+      <>
+        <p>
+          The eight cards show Total Todos, Pending, In Progress, Done, Low,
+          Medium, High and Urgent. Counts reflect all of your todos, not just
+          the current search.
+        </p>
+        <p>
+          Counts update after creation, editing, status or priority changes and
+          deletion. Select a status or priority card to filter the list; select
+          Total Todos to clear those filters.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "account",
+    title: "Account & recovery",
+    icon: KeyRound,
+    content: (
+      <>
+        <p>
+          Open the profile menu and choose <strong>Account settings</strong>
+          to change your password. You will need your current password. Changing
+          it signs out other sessions.
+        </p>
+        <p>
+          At registration, save the one-time recovery code in a password manager
+          or another secure place. Anyone with your username and code can reset
+          your password, so never share it.
+        </p>
+        <p>
+          If you forget your password, choose <strong>Forgot password?</strong>
+          on the sign-in screen. Enter your username, recovery code and a new
+          password. Using the code invalidates it and signs out existing
+          sessions.
+        </p>
+        <p>
+          After signing in, go to{" "}
+          <strong>Account settings → Recovery code</strong> and enter your
+          current password to generate a replacement. It is shown once and
+          immediately invalidates any earlier code. If your password and code
+          are both lost, there is no automatic way to recover the account.
+        </p>
+      </>
+    ),
+  },
+];
+
+export default function GuidePage() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+    }
+  }, [location.hash]);
+
+  return (
+    <div className="min-h-screen bg-[#161b22] text-[#e6edf3]">
+      <Header />
+
+      <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+        {/* Page Hero */}
+        <div className="rounded-2xl border border-[#30363d] bg-[#161b22] px-6 py-8 sm:px-9 sm:py-10">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-400">
+            <BookOpen size={16} />
+            The Todo guide
+          </div>
+
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#e6edf3] sm:text-4xl">
+            A little help, right here.
+          </h1>
+
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#8b949e]">
+            Everything you need to organize your work and keep your account
+            secure.
+          </p>
+        </div>
+
+        {/* Guide Content */}
+        <div className="mt-7 grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+          {/* Sidebar Navigation */}
+          <nav
+            aria-label="Guide sections"
+            className="rounded-2xl border border-[#30363d] bg-[#161b22] p-4 shadow-sm lg:sticky lg:top-5"
+          >
+            <p className="px-3 py-2 text-xs font-bold uppercase tracking-[.16em] text-[#8b949e]">
+              On this page
+            </p>
+
+            <div className="mt-1 grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
+              {sections.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="rounded-lg px-3 py-2 text-sm text-[#8b949e] transition-colors duration-200 hover:bg-[#21262d] hover:text-violet-300"
+                >
+                  {section.title}
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          {/* Main Sections */}
+          <div className="rounded-2xl border border-[#30363d] bg-[#161b22] px-5 shadow-sm sm:px-8">
+            {sections.map(({ id, title, icon: Icon, content }) => (
+              <section
+                id={id}
+                key={id}
+                className="scroll-mt-5 border-b border-[#30363d] py-8 last:border-0"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/10 bg-violet-400/10 text-violet-400">
+                    <Icon size={19} />
+                  </span>
+
+                  <h2 className="text-xl font-semibold tracking-tight text-[#e6edf3]">
+                    {title}
+                  </h2>
+                </div>
+
+                <div className="mt-4 space-y-3 text-sm leading-7 text-[#8b949e] [&_li]:my-1 [&_strong]:font-semibold [&_strong]:text-[#c9d1d9]">
+                  {content}
+                </div>
+              </section>
+            ))}
+
+            {/* Helpful Tip */}
+            <div className="mb-8 flex gap-3 rounded-xl border border-[#30363d] bg-[#21262d] p-4 text-sm leading-6 text-[#c9d1d9]">
+              <CircleHelp size={18} className="mt-1 shrink-0 text-violet-400" />
+
+              <p>
+                <strong className="font-semibold text-violet-300">Tip:</strong>{" "}
+                Bookmark this page or open User guide from the navigation
+                whenever you need a refresher.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

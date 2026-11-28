@@ -1,0 +1,372 @@
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight, CheckCircle2, LoaderCircle } from "lucide-react";
+
+import {
+  login,
+  register,
+  clearAuthError,
+  finishRegistration,
+} from "../features/auth/authSlice";
+
+import {
+  Field,
+  PasswordInput,
+  inputClass,
+  buttonClass,
+  Spinner,
+} from "../components/common/Controls";
+
+import RecoveryCodeDisplay from "../components/auth/RecoveryCodeDisplay";
+import { api, errorMessage } from "../services/api";
+import { normalizeUsername, usernameError } from "../utils/username";
+import { passwordError } from "../utils/password";
+
+export default function AuthPage({ mode }) {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const { user, loading, error } = useSelector((s) => s.auth);
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [remember, setRemember] = useState(false);
+  const [localError, setLocalError] = useState("");
+  const [registration, setRegistration] = useState(null);
+
+  const [availability, setAvailability] = useState({
+    key: "",
+    status: "idle",
+    message: "",
+  });
+
+  const key = normalizeUsername(username);
+  const invalid = username ? usernameError(username) : null;
+
+  // Clear previous errors
+  useEffect(() => {
+    dispatch(clearAuthError());
+    setLocalError("");
+  }, [mode, dispatch]);
+
+  // Username availability check
+  useEffect(() => {
+    if (mode !== "register" || !username || usernameError(username)) {
+      setAvailability({
+        key: "",
+        status: "idle",
+        message: "",
+      });
+      return;
+    }
+
+    const controller = new AbortController();
+
+    setAvailability({
+      key,
+      status: "checking",
+      message: "Checking availability…",
+    });
+
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get("/auth/username-availability", {
+          params: { username: key },
+          signal: controller.signal,
+        });
+
+        setAvailability({
+          key,
+          status: data.available ? "available" : "taken",
+          message: data.message,
+        });
+      } catch (err) {
+        if (controller.signal.aborted) return;
+
+        setAvailability({
+          key,
+          status: "error",
+          message: errorMessage(err),
+        });
+      }
+    }, 350);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [mode, key, username]);
+
+  if (user && !registration) {
+    return <Navigate to={location.state?.from || "/"} replace />;
+  }
+
+  const current =
+    availability.key === key
+      ? availability
+      : {
+          status: "checking",
+          message: "Checking availability…",
+        };
+
+  // Submit authentication form
+  async function submit(e) {
+    e.preventDefault();
+    setLocalError("");
+
+    if (mode === "register") {
+      const issue = usernameError(username) || passwordError(password);
+
+      if (issue) {
+        setLocalError(issue);
+        return;
+      }
+
+      if (password !== confirm) {
+        setLocalError("Passwords do not match.");
+        return;
+      }
+
+      if (current.status === "taken") {
+        setLocalError("Username already taken.");
+        return;
+      }
+
+      if (current.status === "checking") {
+        setLocalError("Please wait for the username check.");
+        return;
+      }
+    }
+
+    try {
+      if (mode === "register") {
+        const data = await dispatch(
+          register({
+            username: key,
+            password,
+            confirmPassword: confirm,
+          }),
+        ).unwrap();
+
+        setPassword("");
+        setConfirm("");
+        setRegistration(data);
+      } else {
+        await dispatch(login({ username, password, remember })).unwrap();
+
+        navigate(location.state?.from || "/", {
+          replace: true,
+        });
+      }
+    } catch {}
+  }
+
+  // Complete registration
+  function done() {
+    const registered = registration.user;
+
+    setRegistration(null);
+    dispatch(finishRegistration(registered));
+
+    navigate("/", { replace: true });
+  }
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-[#666666] px-4 py-8 text-[#e6edf3]">
+      <div className="w-full max-w-[440px]">
+        {/* Authentication Card */}
+        <section className="rounded-2xl border border-[#30363d] bg-[#343842] p-5 shadow-xl shadow-black/10 sm:p-7">
+          {registration ? (
+            <RecoveryCodeDisplay
+              code={registration.recoveryCode}
+              onDone={done}
+              buttonLabel="Continue to dashboard"
+            />
+          ) : (
+            <>
+              {/* Heading */}
+              <p className="text-xs font-semibold uppercase tracking-[.15em] text-violet-400">
+                Your space, in focus
+              </p>
+
+              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#e6edf3]">
+                {mode === "login" ? "Welcome back" : "Create your account"}
+              </h1>
+
+              {/* Success Message */}
+              {location.state?.message && (
+                <p className="mt-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+                  {location.state.message}
+                </p>
+              )}
+
+              {/* Form */}
+              <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+                {/* Username */}
+                <Field label="Username" id="username">
+                  <div className="relative">
+                    <input
+                      id="username"
+                      className={`${inputClass} pr-10`}
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      autoComplete="username"
+                      maxLength={32}
+                      required
+                      aria-invalid={
+                        mode === "register" &&
+                        (!!invalid || current.status === "taken")
+                      }
+                      aria-describedby={
+                        mode === "register" ? "username-feedback" : undefined
+                      }
+                    />
+
+                    {mode === "register" &&
+                      !invalid &&
+                      username &&
+                      (current.status === "available" ? (
+                        <CheckCircle2
+                          aria-label="Username available"
+                          size={18}
+                          className="absolute right-3 top-2.5 text-emerald-400"
+                        />
+                      ) : current.status === "checking" ? (
+                        <LoaderCircle
+                          aria-label="Checking username"
+                          size={18}
+                          className="absolute right-3 top-2.5 animate-spin text-[#8b949e] motion-reduce:animate-none"
+                        />
+                      ) : null)}
+                  </div>
+
+                  {mode === "register" && (
+                    <p
+                      id="username-feedback"
+                      role="status"
+                      aria-live="polite"
+                      className={`mt-1.5 min-h-5 text-xs ${
+                        invalid ||
+                        current.status === "taken" ||
+                        current.status === "error"
+                          ? "text-rose-300"
+                          : current.status === "available"
+                            ? "text-emerald-400"
+                            : "text-[#8b949e]"
+                      }`}
+                    >
+                      {username
+                        ? invalid || current.message
+                        : "4 to 32 characters. Letters, numbers, dots, underscores or hyphens."}
+                    </p>
+                  )}
+                </Field>
+
+                {/* Password */}
+                <Field
+                  label="Password"
+                  id="password"
+                  hint={
+                    mode === "register" ? "At least 6 characters." : undefined
+                  }
+                >
+                  <PasswordInput
+                    id="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete={
+                      mode === "register" ? "new-password" : "current-password"
+                    }
+                  />
+                </Field>
+
+                {/* Confirm Password */}
+                {mode === "register" && (
+                  <Field label="Confirm password" id="confirm">
+                    <PasswordInput
+                      id="confirm"
+                      value={confirm}
+                      onChange={(e) => setConfirm(e.target.value)}
+                      autoComplete="new-password"
+                    />
+                  </Field>
+                )}
+
+                {/* Remember Me */}
+                {mode === "login" && (
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <label className="flex items-center gap-2 text-[#8b949e]">
+                      <input
+                        type="checkbox"
+                        checked={remember}
+                        onChange={(e) => setRemember(e.target.checked)}
+                        className="h-4 w-4 cursor-pointer rounded border-[#30363d] accent-violet-500"
+                      />
+                      Remember me
+                    </label>
+
+                    <Link
+                      className="font-medium text-violet-400 transition-colors hover:text-violet-300 hover:underline"
+                      to="/forgot-password"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
+                )}
+
+                {/* Error Message */}
+                {(error || localError) && (
+                  <p
+                    role="alert"
+                    className="rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300"
+                  >
+                    {localError || error}
+                  </p>
+                )}
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`${buttonClass} w-full`}
+                >
+                  {loading ? <Spinner /> : <ArrowRight size={16} />}
+
+                  {mode === "login" ? "Sign in" : "Create account"}
+                </button>
+              </form>
+
+              {/* Authentication Switch */}
+              <p className="mt-5 text-center text-sm text-[#8b949e]">
+                {mode === "login" ? (
+                  <span className="inline-flex items-center justify-center gap-1">
+                    New here?
+                    <Link
+                      className="font-semibold text-violet-400 transition-colors hover:text-violet-300 hover:underline"
+                      to="/register"
+                    >
+                      Create an account
+                    </Link>
+                  </span>
+                ) : (
+                  <>
+                    Already have an account?{" "}
+                    <Link
+                      className="font-semibold text-violet-400 transition-colors hover:text-violet-300 hover:underline"
+                      to="/login"
+                    >
+                      Sign in
+                    </Link>
+                  </>
+                )}
+              </p>
+            </>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}

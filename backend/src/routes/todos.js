@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { createValidation,updateValidation,status,priority } from '../validators/todo.js';
+import * as c from '../controllers/todos.js';
+const router = Router(); router.use(requireAuth);
+router.get('/',c.list); router.post('/',createValidation,validate,c.create);
+router.get('/:id',c.get); router.patch('/:id',updateValidation,validate,c.update); router.delete('/:id',c.remove);
+router.patch('/:id/status',status(),validate,c.update); router.patch('/:id/priority',priority(),validate,c.update);
+export default router;
