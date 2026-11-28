@@ -77,6 +77,12 @@ app.use(
     legacyHeaders: false,
   }),
 );
+//Server run check
+app.get("/", (_req, res) => {
+  res
+    .status(200)
+    .send("MERN-To-do-App API is running 🚀 | MongoDB Connected Successfully!");
+});
 
 // Health check
 app.get("/api/health", (_req, res) => {
