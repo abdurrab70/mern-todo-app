@@ -43,7 +43,7 @@ function AppRoutes() {
 
   if (!initialized) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0d1117] text-violet-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#494949] text-violet-400">
         <Spinner />
       </div>
     );
