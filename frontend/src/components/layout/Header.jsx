@@ -32,9 +32,7 @@ export default function Header() {
 
   useEffect(() => {
     const outside = (e) => {
-      if (!ref.current?.contains(e.target)) {
-        setOpen(false);
-      }
+      if (!ref.current?.contains(e.target)) setOpen(false);
     };
 
     const esc = (e) => {
@@ -66,7 +64,7 @@ export default function Header() {
   }
 
   const navClass = (active) =>
-    `inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm font-medium transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 motion-reduce:transition-none ${
+    `inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors duration-150 sm:gap-2 sm:px-3.5 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 motion-reduce:transition-none ${
       active
         ? "bg-violet-500/15 text-violet-300"
         : "text-slate-400 hover:bg-white/[.06] hover:text-slate-100"
@@ -77,12 +75,12 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[.07] bg-[#161b22]/95 shadow-sm shadow-black/10 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-2 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-0 lg:px-8">
         {/* Brand */}
         <Link
           to="/"
           aria-label="ClearList home"
-          className="group mr-1 flex shrink-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-violet-400 sm:mr-4"
+          className="group order-1 mr-1 flex shrink-0 items-center gap-2 sm:mr-4"
         >
           <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-500 via-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-950/30 transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
             <span className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
@@ -94,33 +92,8 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Navigation */}
-        <nav
-          aria-label="Main navigation"
-          className="flex min-w-0 flex-1 items-center gap-1"
-        >
-          <Link
-            to="/"
-            aria-current={dashboardActive ? "page" : undefined}
-            className={navClass(dashboardActive)}
-          >
-            <LayoutDashboard size={15} strokeWidth={2} />
-            <span>Dashboard</span>
-          </Link>
-
-          <Link
-            to="/guide"
-            aria-current={guideActive ? "page" : undefined}
-            className={navClass(guideActive)}
-          >
-            <BookOpen size={15} strokeWidth={2} />
-            <span className="hidden sm:inline">User Guide</span>
-            <span className="sm:hidden">Guide</span>
-          </Link>
-        </nav>
-
         {/* Account menu */}
-        <div className="relative ml-auto shrink-0" ref={ref}>
+        <div className="relative order-2 ml-auto shrink-0 sm:order-3" ref={ref}>
           <button
             type="button"
             aria-expanded={open}
@@ -143,7 +116,7 @@ export default function Header() {
 
             <ChevronDown
               size={15}
-              className={`text-slate-500 transition-transform duration-200 motion-reduce:transition-none ${
+              className={`text-slate-500 transition-transform duration-200 ${
                 open ? "rotate-180" : ""
               }`}
             />
@@ -158,7 +131,6 @@ export default function Header() {
                   : "pointer-events-none -translate-y-1 scale-95 opacity-0"
               }`}
             >
-              {/* Account information */}
               <div className="flex items-center gap-3 border-b border-white/[.07] px-3 py-3">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-sm font-bold text-violet-200">
                   {initial}
@@ -174,7 +146,6 @@ export default function Header() {
                 <Check size={15} className="shrink-0 text-emerald-400" />
               </div>
 
-              {/* Menu links */}
               <div className="space-y-0.5 pt-1">
                 <Link
                   to="/account"
@@ -209,6 +180,31 @@ export default function Header() {
             </div>
           )}
         </div>
+
+        {/* Navigation */}
+        <nav
+          aria-label="Main navigation"
+          className="order-3 flex basis-full items-center justify-center gap-1 border-t border-white/[.05] pt-1 sm:order-2 sm:ml-auto sm:basis-auto sm:justify-start sm:border-0 sm:pt-0"
+        >
+          <Link
+            to="/"
+            aria-current={dashboardActive ? "page" : undefined}
+            className={navClass(dashboardActive)}
+          >
+            <LayoutDashboard size={15} />
+            Dashboard
+          </Link>
+
+          <Link
+            to="/guide"
+            aria-current={guideActive ? "page" : undefined}
+            className={navClass(guideActive)}
+          >
+            <BookOpen size={15} />
+            <span className="sm:hidden">Guide</span>
+            <span className="hidden sm:inline">User Guide</span>
+          </Link>
+        </nav>
       </div>
     </header>
   );
