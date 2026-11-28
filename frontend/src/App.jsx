@@ -92,7 +92,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        <div className="min-h-screen bg-[#0d1117] text-[#e6edf3] antialiased">
+        <div className="min-h-screen bg-[#4b4b4b] text-[#e6edf3] antialiased">
           <AppRoutes />
 
           <Toaster
