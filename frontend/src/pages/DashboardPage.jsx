@@ -153,7 +153,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <p className="text-[10px] font-medium text-slate-500 sm:text-xs">
+          <p className="text-[10px] font-medium text-slate-400 sm:text-xs">
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
               month: "short",
