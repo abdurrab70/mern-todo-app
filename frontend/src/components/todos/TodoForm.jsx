@@ -99,7 +99,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
           </Field>
         </div>
 
-        <div className="col-span-2 lg:col-span-3">
+        <div className="col-span-2 lg:col-span-3 lg:translate-y-[1px]">
           <Field label="Description" id="todo-description">
             <textarea
               id="todo-description"
