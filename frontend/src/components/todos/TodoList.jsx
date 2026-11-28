@@ -53,7 +53,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           </p>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
           <div className="relative col-span-2 min-w-0 lg:col-span-1">
             <Search
               size={16}

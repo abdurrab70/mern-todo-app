@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { useLocation } from "react-router-dom";
+import { Plus, ListTodo } from "lucide-react";
 
 import Header from "../components/layout/Header";
 import Stats from "../components/dashboard/Stats";
@@ -34,23 +35,21 @@ export default function DashboardPage() {
   const [busy, setBusy] = useState(false);
   const [deletingBusy, setDeletingBusy] = useState(false);
 
-  // Scroll to todos section
   useEffect(() => {
-    if (location.hash === "#todos") {
-      document.getElementById("todos")?.scrollIntoView({
+    if (location.hash === "#todos" || location.hash === "#todo-form") {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",
+        block: "start",
       });
     }
   }, [location.hash]);
 
-  // Fetch dashboard statistics
   useEffect(() => {
     dispatch(fetchStats());
   }, [dispatch]);
 
-  // Fetch todos with filters
   useEffect(() => {
     const timer = setTimeout(
       () => dispatch(fetchTodos()),
@@ -67,20 +66,17 @@ export default function DashboardPage() {
     filters.page,
   ]);
 
-  // Keep pagination within valid range
   useEffect(() => {
     if (!loading && filters.page > pages) {
       dispatch(setFilters({ page: pages }));
     }
   }, [dispatch, filters.page, pages, loading]);
 
-  // Refresh dashboard data
   const refresh = useCallback(() => {
     dispatch(fetchTodos());
     dispatch(fetchStats());
   }, [dispatch]);
 
-  // Create or update todo
   async function save(data) {
     setBusy(true);
 
@@ -92,7 +88,6 @@ export default function DashboardPage() {
       }
 
       toast.success(editing ? "Todo updated" : "Todo created");
-
       setEditing(null);
       refresh();
 
@@ -105,7 +100,6 @@ export default function DashboardPage() {
     }
   }
 
-  // Edit todo
   function edit(todo) {
     setEditing(todo);
 
@@ -117,11 +111,9 @@ export default function DashboardPage() {
     });
   }
 
-  // Quick update
   async function quick(thunk, todo, value) {
     try {
       await dispatch(thunk({ id: todo._id, value })).unwrap();
-
       toast.success("Todo updated");
       refresh();
     } catch (e) {
@@ -129,7 +121,6 @@ export default function DashboardPage() {
     }
   }
 
-  // Delete todo
   async function remove() {
     setDeletingBusy(true);
 
@@ -141,7 +132,6 @@ export default function DashboardPage() {
       }
 
       setDeleting(null);
-
       toast.success("Todo deleted");
       refresh();
     } catch (e) {
@@ -155,20 +145,18 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-[#151b24] text-slate-100">
       <Header />
 
-      <main className="mx-auto max-w-7xl space-y-4 px-3 pb-8 pt-4 sm:space-y-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8">
-        {/* Dashboard Heading */}
-        <div className="flex flex-wrap items-center justify-between gap-2 sm:items-end sm:gap-3">
+      <main className="mx-auto max-w-7xl space-y-3 px-3 pb-8 pt-3 sm:space-y-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
               Dashboard
             </h1>
-
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+            <p className="mt-0.5 text-xs text-slate-400 sm:mt-1 sm:text-sm">
               Welcome back, {user.username}.
             </p>
           </div>
 
-          <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+          <p className="text-[10px] font-medium text-slate-500 sm:text-xs">
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
               month: "short",
@@ -177,12 +165,27 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        {/* Dashboard Statistics */}
+        <div className="flex gap-2 sm:hidden">
+          <a
+            href="#todo-form"
+            className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-violet-400/20 bg-violet-500/10 px-3 text-xs font-semibold text-violet-300 transition-colors hover:bg-violet-500/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+          >
+            <Plus size={15} />
+            Create todo
+          </a>
+          <a
+            href="#todos"
+            className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/[.08] bg-[#1c2633] px-3 text-xs font-semibold text-slate-300 transition-colors hover:bg-slate-700/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+          >
+            <ListTodo size={15} />
+            View todos
+          </a>
+        </div>
+
         <section aria-label="Todo statistics">
           <Stats />
         </section>
 
-        {/* Todo Creation Form */}
         <section aria-label="Todo form">
           <TodoForm
             editing={editing}
@@ -192,7 +195,6 @@ export default function DashboardPage() {
           />
         </section>
 
-        {/* Todo List */}
         <section aria-label="Todo list">
           <TodoList
             onEdit={edit}
@@ -203,7 +205,6 @@ export default function DashboardPage() {
         </section>
       </main>
 
-      {/* Delete Confirmation */}
       <ConfirmDialog
         todo={deleting}
         onCancel={() => setDeleting(null)}
