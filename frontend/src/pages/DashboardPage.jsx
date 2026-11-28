@@ -148,7 +148,7 @@ export default function DashboardPage() {
       <main className="mx-auto max-w-7xl space-y-3 px-3 pb-8 pt-3 sm:space-y-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="mt-0.5 text-xs text-slate-400 sm:mt-1 sm:text-sm">
+            <p className="mt-0.5 text-xl text-slate-300 sm:mt-1 sm:text-sm">
               Welcome back, {user.username}.
             </p>
           </div>
