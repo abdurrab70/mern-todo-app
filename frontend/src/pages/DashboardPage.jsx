@@ -149,7 +149,7 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="mt-0.5 text-xl text-slate-300 sm:mt-1 sm:text-sm">
-              Welcome back, {user.username}.
+              Welcome back, {user.username}👋
             </p>
           </div>
 
