@@ -110,7 +110,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
             <textarea
               id="todo-description"
-              className={`${inputClass} h-10 min-h-10 resize-none`}
+              className={`${inputClass} h-10 min-h-10 resize-y`}
               rows={1}
               maxLength={2000}
               placeholder="Optional details"
