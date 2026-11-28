@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePresence } from "../../hooks/usePresence";
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash2, Eye, X, CalendarDays, Clock3 } from "lucide-react";
 
 const priorityStyle = {
   Low: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
@@ -23,6 +23,7 @@ export default function TodoItem({
   onPriority,
 }) {
   const [open, setOpen] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
   const [busy, setBusy] = useState(false);
   const [placement, setPlacement] = useState("bottom");
   const [alignLeft, setAlignLeft] = useState(false);
@@ -103,6 +104,18 @@ export default function TodoItem({
     };
   }, [open]);
 
+  // Close the details dialog with Escape.
+  useEffect(() => {
+    if (!showDetails) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setShowDetails(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [showDetails]);
+
   async function change(fn, value) {
     setBusy(true);
 
@@ -142,12 +155,12 @@ export default function TodoItem({
           </span>
         </div>
 
-        <h3 className="mt-1.5 break-words text-sm font-semibold leading-5 text-slate-100 sm:mt-2 sm:text-base sm:leading-6">
+        <h3 className="mt-1.5 line-clamp-2 break-words [overflow-wrap:anywhere] text-sm font-semibold leading-5 text-slate-100 sm:mt-2 sm:text-base sm:leading-6">
           {todo.title}
         </h3>
 
         {todo.description && (
-          <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
+          <p className="mt-1 line-clamp-2 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
             {todo.description}
           </p>
         )}
@@ -205,6 +218,18 @@ export default function TodoItem({
               }
             `}
           >
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setShowDetails(true);
+              }}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-slate-200 transition-colors hover:bg-slate-700/70"
+            >
+              <Eye size={15} />
+              View details
+            </button>
+
             <button
               type="button"
               onClick={() => {
@@ -269,6 +294,123 @@ export default function TodoItem({
           </div>
         )}
       </div>
+
+      {showDetails && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-3 backdrop-blur-[3px] sm:p-5"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowDetails(false);
+          }}
+          onDoubleClick={(e) => e.stopPropagation()}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`todo-details-title-${todo._id}`}
+            className="flex max-h-[min(88dvh,760px)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#202b39] shadow-2xl shadow-black/40"
+          >
+            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-white/[.08] px-4 py-4 sm:px-5">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-sky-300">
+                  Todo details
+                </p>
+                <h2
+                  id={`todo-details-title-${todo._id}`}
+                  className="mt-1.5 break-words [overflow-wrap:anywhere] text-base font-semibold leading-6 text-slate-100 sm:text-lg"
+                >
+                  {todo.title}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close todo details"
+                onClick={() => setShowDetails(false)}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-slate-700 hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+              >
+                <X size={19} />
+              </button>
+            </header>
+
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold ${priorityStyle[todo.priority]}`}
+                >
+                  {todo.priority} priority
+                </span>
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyle[todo.status]}`}
+                >
+                  {todo.status}
+                </span>
+              </div>
+
+              <div>
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Description
+                </h3>
+                {todo.description ? (
+                  <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-6 text-slate-200">
+                    {todo.description}
+                  </p>
+                ) : (
+                  <p className="text-sm italic text-slate-500">
+                    No description added.
+                  </p>
+                )}
+              </div>
+
+              <div className="grid gap-3 border-t border-white/[.08] pt-4 text-xs text-slate-400 sm:grid-cols-2">
+                <div className="flex min-w-0 items-start gap-2">
+                  <CalendarDays size={15} className="mt-0.5 shrink-0 text-slate-500" />
+                  <div className="min-w-0">
+                    <p className="font-medium text-slate-300">Created</p>
+                    <p className="mt-0.5 break-words">
+                      {todo.createdAt
+                        ? new Date(todo.createdAt).toLocaleString()
+                        : "Not available"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex min-w-0 items-start gap-2">
+                  <Clock3 size={15} className="mt-0.5 shrink-0 text-slate-500" />
+                  <div className="min-w-0">
+                    <p className="font-medium text-slate-300">Last updated</p>
+                    <p className="mt-0.5 break-words">
+                      {todo.updatedAt
+                        ? new Date(todo.updatedAt).toLocaleString()
+                        : "Not available"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer className="flex shrink-0 justify-end gap-2 border-t border-white/[.08] px-4 py-3 sm:px-5">
+              <button
+                type="button"
+                onClick={() => setShowDetails(false)}
+                className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-600 px-3.5 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-700/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDetails(false);
+                  onEdit(todo);
+                }}
+                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-sky-500 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"
+              >
+                <Pencil size={14} />
+                Edit todo
+              </button>
+            </footer>
+          </section>
+        </div>
+      )}
     </article>
   );
 }
