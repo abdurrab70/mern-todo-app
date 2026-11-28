@@ -49,7 +49,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-slate-100">
-          {editing ? `Edit ${editing.serialId}` : "Add a todo"}
+          {editing ? `Edit ${editing.serialId}` : "Add Your To-do"}
         </h2>
         {editing && (
           <button
