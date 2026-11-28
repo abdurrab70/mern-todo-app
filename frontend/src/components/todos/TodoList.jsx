@@ -121,7 +121,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             className={`${secondaryClass} col-span-2 w-full !min-h-10 !py-2 text-xs sm:col-span-2 sm:text-sm lg:col-span-1 lg:w-auto`}
           >
             <RotateCcw size={14} />
-            Clear filters
+            Clear
           </button>
         </div>
       </div>
@@ -187,7 +187,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               onClick={() => dispatch(clearFilters())}
               className="mt-3 text-sm font-semibold text-sky-300 hover:text-sky-200"
             >
-              Clear filters
+              Clear
             </button>
           )}
         </div>
