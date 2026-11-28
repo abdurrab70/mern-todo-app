@@ -155,12 +155,12 @@ export default function TodoItem({
           </span>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 break-words [overflow-wrap:anywhere] text-sm font-semibold leading-5 text-slate-100 sm:mt-2 sm:text-base sm:leading-6">
+        <h3 className="mt-1.5 line-clamp-2 [overflow-wrap:anywhere] text-sm font-semibold leading-5 text-slate-100 sm:mt-2 sm:text-base sm:leading-6">
           {todo.title}
         </h3>
 
         {todo.description && (
-          <p className="mt-1 line-clamp-2 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
+          <p className="mt-1 line-clamp-2 whitespace-pre-wrap [overflow-wrap:anywhere] text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
             {todo.description}
           </p>
         )}
@@ -175,7 +175,17 @@ export default function TodoItem({
         </p>
       </div>
 
-      {/* Action menu */}
+      {/* Quick view + action menu */}
+      <div className="flex shrink-0 items-start gap-1">
+        <button
+          type="button"
+          aria-label={`View details for ${todo.title}`}
+          onClick={() => setShowDetails(true)}
+          className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-slate-700/70 hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 sm:h-10 sm:w-10"
+        >
+          <Eye size={18} />
+        </button>
+
       <div
         data-action-menu
         ref={ref}
@@ -218,18 +228,6 @@ export default function TodoItem({
               }
             `}
           >
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                setShowDetails(true);
-              }}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-slate-200 transition-colors hover:bg-slate-700/70"
-            >
-              <Eye size={15} />
-              View details
-            </button>
-
             <button
               type="button"
               onClick={() => {
@@ -294,6 +292,7 @@ export default function TodoItem({
           </div>
         )}
       </div>
+      </div>
 
       {showDetails && (
         <div
@@ -316,7 +315,7 @@ export default function TodoItem({
                 </p>
                 <h2
                   id={`todo-details-title-${todo._id}`}
-                  className="mt-1.5 break-words [overflow-wrap:anywhere] text-base font-semibold leading-6 text-slate-100 sm:text-lg"
+                  className="mt-1.5 [overflow-wrap:anywhere] text-base font-semibold leading-6 text-slate-100 sm:text-lg"
                 >
                   {todo.title}
                 </h2>
@@ -351,7 +350,7 @@ export default function TodoItem({
                   Description
                 </h3>
                 {todo.description ? (
-                  <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-6 text-slate-200">
+                  <p className="whitespace-pre-wrap [overflow-wrap:anywhere] text-sm leading-6 text-slate-200">
                     {todo.description}
                   </p>
                 ) : (
