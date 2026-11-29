@@ -369,11 +369,11 @@ export default function TodoItem({
                 )}
               </div>
 
-              <div className="grid gap-3 border-t border-white/[.075] pt-4 text-xs text-[#a0a9b8] sm:grid-cols-2">
+              <div className="grid gap-3 border-t border-white/[.075] pt-4 text-xs text-[#c7cbd1] sm:grid-cols-2">
                 <div className="flex min-w-0 items-start gap-2">
                   <CalendarDays
                     size={15}
-                    className="mt-0.5 shrink-0 text-[#858f9f]"
+                    className="mt-0.5 shrink-0 text-[#bac1ce]"
                   />
 
                   <div className="min-w-0">

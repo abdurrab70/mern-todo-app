@@ -16,10 +16,25 @@ const blank = {
   status: "Pending",
 };
 
-export default function TodoForm({ editing, onCancel, onSave, busy }) {
+export default function TodoForm({
+  editing,
+  onCancel,
+  onSave,
+  busy,
+  idPrefix = "todo",
+  modal = false,
+}) {
   const [values, setValues] = useState(blank);
   const [descriptionFocused, setDescriptionFocused] = useState(false);
   const input = useRef(null);
+
+  const ids = {
+    form: `${idPrefix}-form`,
+    title: `${idPrefix}-title`,
+    description: `${idPrefix}-description`,
+    priority: `${idPrefix}-priority`,
+    status: `${idPrefix}-status`,
+  };
 
   useEffect(() => {
     if (editing) {
@@ -69,56 +84,67 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
   return (
     <section
-      id="todo-form"
-      className="scroll-mt-4 rounded-xl border border-white/[.075] bg-[#292e38] p-3.5 shadow-sm shadow-black/[.06] sm:p-5"
+      id={ids.form}
+      className={
+        modal
+          ? "bg-transparent p-0"
+          : "scroll-mt-4 rounded-xl border border-white/[.075] bg-[#292e38] p-3.5 shadow-sm shadow-black/[.06] sm:p-5"
+      }
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-300">
-              {editing ? <Check size={16} /> : <Plus size={17} />}
-            </span>
+      {/* Desktop heading only */}
+      {!modal && (
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-[#A5DDE8]">
+                {editing ? <Check size={16} /> : <Plus size={17} />}
+              </span>
 
-            <h2 className="text-sm font-semibold text-[#e1e6ef] sm:text-base">
-              {editing ? "Edit todo" : "Add a todo"}
-            </h2>
+              <h2
+                id={`${idPrefix}-heading`}
+                className="text-sm font-semibold text-[#D8DEE9] sm:text-base"
+              >
+                {editing ? "Edit todo" : "Add a todo"}
+              </h2>
+            </div>
+
+            <p className="mt-1.5 text-[11px] text-[#A0A9B8] sm:text-xs">
+              {editing
+                ? "Update the details of your task."
+                : "Keep your next task and details organized."}
+            </p>
           </div>
 
-          <p className="mt-1.5 text-[11px] text-[#929dad] sm:text-xs">
-            {editing
-              ? "Update the details of your task."
-              : "Keep your next task todo and organized."}
-          </p>
+          {editing && onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={busy}
+              className={`${secondaryClass} !min-h-8 shrink-0 !border-0 !bg-[#323845] !px-2.5 !py-1 !text-[#D8DEE9] hover:!bg-[#3A4351] disabled:opacity-50`}
+            >
+              <X size={14} />
+              Cancel
+            </button>
+          )}
         </div>
-
-        {editing && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className={`${secondaryClass} !min-h-8 shrink-0 !px-2.5 !py-1`}
-          >
-            <X size={14} />
-            Cancel
-          </button>
-        )}
-      </div>
+      )}
 
       <form
         onSubmit={submit}
-        className="mt-4 grid grid-cols-6 items-end gap-3 sm:gap-3.5 lg:grid-cols-12"
+        className={`${modal ? "mt-0" : "mt-4"} grid grid-cols-6 items-end gap-3 sm:gap-3.5 lg:grid-cols-12`}
       >
         {/* Title */}
         <div className="col-span-6 flex min-w-0 flex-col lg:col-span-3">
           <label
-            htmlFor="todo-title"
-            className="mb-1.5 text-sm font-medium text-[#c3cad6]"
+            htmlFor={ids.title}
+            className="mb-1.5 text-sm font-medium text-[#C3CAD6]"
           >
             Title
           </label>
 
           <input
             ref={input}
-            id="todo-title"
+            id={ids.title}
             className={fieldClass}
             value={values.title}
             onChange={change("title")}
@@ -131,14 +157,14 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
         {/* Description */}
         <div className="col-span-6 flex min-w-0 flex-col lg:col-span-3">
           <label
-            htmlFor="todo-description"
-            className="mb-1.5 text-sm font-medium text-[#c3cad6]"
+            htmlFor={ids.description}
+            className="mb-1.5 text-sm font-medium text-[#C3CAD6]"
           >
             Description
           </label>
 
           <textarea
-            id="todo-description"
+            id={ids.description}
             rows={1}
             maxLength={2000}
             placeholder="Optional details"
@@ -146,7 +172,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
             onChange={change("description")}
             onFocus={() => setDescriptionFocused(true)}
             onBlur={() => setDescriptionFocused(false)}
-            className={`${fieldClass} resize-y !leading-5 transition-[height,background-color] duration-200 ${
+            className={`${fieldClass} resize-y overflow-y-auto !leading-5 ${
               descriptionFocused ? "!h-24 !min-h-24" : "!h-10 !min-h-10"
             }`}
           />
@@ -154,9 +180,9 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
         {/* Priority */}
         <div className={`col-span-2 lg:col-span-2 ${wrapperClass}`}>
-          <Field label="Priority" id="todo-priority">
+          <Field label="Priority" id={ids.priority}>
             <select
-              id="todo-priority"
+              id={ids.priority}
               className={fieldClass}
               value={values.priority}
               onChange={change("priority")}
@@ -170,9 +196,9 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
         {/* Status */}
         <div className={`col-span-2 lg:col-span-2 ${wrapperClass}`}>
-          <Field label="Status" id="todo-status">
+          <Field label="Status" id={ids.status}>
             <select
-              id="todo-status"
+              id={ids.status}
               className={fieldClass}
               value={values.status}
               onChange={change("status")}
@@ -190,7 +216,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
             type="submit"
             disabled={busy}
             aria-label={editing ? "Update todo" : "Create todo"}
-            className={`${buttonClass} !h-10 !min-h-10 w-full !border-0 !bg-[#A5DDE8] !text-[#20323A] !shadow-none transition-colors hover:!bg-[#B9E9F0] disabled:!bg-[#A5DDE8]/50`}
+            className={`${buttonClass} !h-10 !min-h-10 w-full !border-0 !bg-[#A5DDE8] !text-[#20323A] !shadow-none transition-colors hover:!bg-[#B9E9F0] disabled:!cursor-not-allowed disabled:!bg-[#A5DDE8]/50`}
           >
             {busy ? (
               <Spinner />

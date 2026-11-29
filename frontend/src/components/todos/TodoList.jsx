@@ -45,9 +45,9 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       <div className="px-3.5 py-4 sm:px-5 sm:py-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-[#A8DDE8] sm:text-base">
+            <h2 className="text-sm font-semibold tracking-tight text-cyan-50 sm:text-base">
               Your todos{" "}
-              <span className="text-xs font-normal text-[#A8DDE8] sm:text-sm">
+              <span className="text-xs font-normal text-cyan-50 sm:text-sm">
                 {loading ? "" : `( ${total} )`}
               </span>
             </h2>

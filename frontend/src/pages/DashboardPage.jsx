@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { useLocation } from "react-router-dom";
-import { Plus, ListTodo } from "lucide-react";
+import { Plus, X } from "lucide-react";
 
 import Header from "../components/layout/Header";
 import Stats from "../components/dashboard/Stats";
@@ -34,6 +34,8 @@ export default function DashboardPage() {
   const [deleting, setDeleting] = useState(null);
   const [busy, setBusy] = useState(false);
   const [deletingBusy, setDeletingBusy] = useState(false);
+  const [mobileFormOpen, setMobileFormOpen] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
     if (location.hash === "#todos" || location.hash === "#todo-form") {
@@ -72,6 +74,53 @@ export default function DashboardPage() {
     }
   }, [dispatch, filters.page, pages, loading]);
 
+  // Open modal animation.
+  const showMobileModal = useCallback(() => {
+    setMobileFormOpen(true);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setModalVisible(true);
+      });
+    });
+  }, []);
+
+  // Close modal after its exit animation.
+  const hideMobileModal = useCallback(() => {
+    if (busy) return;
+
+    setModalVisible(false);
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    setTimeout(
+      () => {
+        setMobileFormOpen(false);
+        setEditing(null);
+      },
+      reducedMotion ? 0 : 200,
+    );
+  }, [busy]);
+
+  // Close modal with Escape.
+  useEffect(() => {
+    if (!mobileFormOpen) return;
+
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        hideMobileModal();
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [mobileFormOpen, hideMobileModal]);
+
   const refresh = useCallback(() => {
     dispatch(fetchTodos());
     dispatch(fetchStats());
@@ -88,7 +137,24 @@ export default function DashboardPage() {
       }
 
       toast.success(editing ? "Todo updated" : "Todo created");
+
       setEditing(null);
+
+      if (mobileFormOpen) {
+        setModalVisible(false);
+
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        setTimeout(
+          () => {
+            setMobileFormOpen(false);
+          },
+          reducedMotion ? 0 : 200,
+        );
+      }
+
       refresh();
 
       return true;
@@ -100,8 +166,20 @@ export default function DashboardPage() {
     }
   }
 
+  function openMobileCreate() {
+    setEditing(null);
+    showMobileModal();
+  }
+
   function edit(todo) {
+    const isMobile = window.matchMedia("(max-width: 639px)").matches;
+
     setEditing(todo);
+
+    if (isMobile) {
+      showMobileModal();
+      return;
+    }
 
     document.getElementById("todo-form")?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -129,6 +207,11 @@ export default function DashboardPage() {
 
       if (editing?._id === deleting._id) {
         setEditing(null);
+
+        if (mobileFormOpen) {
+          setModalVisible(false);
+          setMobileFormOpen(false);
+        }
       }
 
       setDeleting(null);
@@ -165,19 +248,20 @@ export default function DashboardPage() {
 
         {/* Mobile shortcuts */}
         <div className="flex gap-2 sm:hidden">
-          <a
-            href="#todo-form"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-violet-400/20 bg-violet-400/10 px-3 text-xs font-semibold text-violet-200 transition-colors hover:bg-violet-400/[.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+          <button
+            type="button"
+            onClick={openMobileCreate}
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#A5DDE8] px-3 text-xs font-semibold text-[#20323A] transition-colors hover:bg-[#B9E9F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A5DDE8]"
           >
-            <Plus size={15} />
+            <Plus size={16} />
             Create todo
-          </a>
+          </button>
 
           <a
             href="#todos"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/[.08] bg-[#292e38] px-3 text-xs font-semibold text-[#c3cad6] transition-colors hover:bg-[#323845] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#323845] px-3 text-xs font-semibold text-[#D8DEE9] transition-colors hover:bg-[#3A4351] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
           >
-            <ListTodo size={15} />
+            <span className="text-[#A5DDE8]">↓</span>
             View todos
           </a>
         </div>
@@ -186,7 +270,8 @@ export default function DashboardPage() {
           <Stats />
         </section>
 
-        <section aria-label="Todo form">
+        {/* Desktop form only */}
+        <section aria-label="Todo form" className="hidden sm:block">
           <TodoForm
             editing={editing}
             onCancel={() => setEditing(null)}
@@ -204,6 +289,69 @@ export default function DashboardPage() {
           />
         </section>
       </main>
+
+      {/* Centered mobile modal */}
+      {mobileFormOpen && (
+        <div
+          className={`fixed inset-0 z-[60] flex items-center justify-center bg-[#111820]/75 px-4 py-6 backdrop-blur-sm transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+            modalVisible ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              hideMobileModal();
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-todo-modal-title"
+            className={`max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/[.08] bg-[#292e38] p-4 shadow-2xl shadow-black/30 transition-all duration-200 ease-out motion-reduce:transition-none ${
+              modalVisible
+                ? "translate-y-0 scale-100 opacity-100"
+                : "translate-y-3 scale-[0.96] opacity-0"
+            }`}
+          >
+            {/* Modal header */}
+            {/* Modal header */}
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2
+                  id="mobile-todo-modal-title"
+                  className="text-base font-semibold text-[#D8DEE9]"
+                >
+                  {editing ? "Edit todo" : "Create a todo"}
+                </h2>
+
+                <p className="mt-1 text-xs text-[#A0A9B8]">
+                  {editing
+                    ? "Update your task details."
+                    : "Add a new task to your list."}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={hideMobileModal}
+                disabled={busy}
+                aria-label="Close todo form"
+                className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#323845] text-[#A0A9B8] transition-colors hover:bg-[#3A4351] hover:text-[#D8DEE9] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <TodoForm
+              idPrefix="mobile-todo"
+              editing={editing}
+              onCancel={hideMobileModal}
+              onSave={save}
+              busy={busy}
+              modal
+            />
+          </div>
+        </div>
+      )}
 
       <ConfirmDialog
         todo={deleting}

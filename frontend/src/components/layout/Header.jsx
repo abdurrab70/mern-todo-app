@@ -74,8 +74,8 @@ export default function Header() {
   const navClass = (active) =>
     `inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors duration-150 sm:px-3.5 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 motion-reduce:transition-none ${
       active
-        ? "bg-violet-400/10 text-violet-200"
-        : "text-[#a0a9b8] hover:bg-white/[.045] hover:text-[#e1e6ef]"
+        ? "bg-[#A5DDE8]/10 text-[#A5DDE8]"
+        : "text-[#A0A9B8] hover:bg-white/[.045] hover:text-[#D8DEE9]"
     }`;
 
   return (
@@ -183,10 +183,10 @@ export default function Header() {
           )}
         </div>
 
-        {/* Navigation */}
+        {/* Desktop navigation: hidden on mobile */}
         <nav
           aria-label="Main navigation"
-          className="order-3 flex basis-full items-center justify-center gap-1 border-t border-white/[.05] pt-1 sm:order-2 sm:ml-auto sm:basis-auto sm:justify-start sm:border-0 sm:pt-0"
+          className="order-3 hidden items-center justify-center gap-1 border-t border-white/[.05] pt-1 sm:order-2 sm:ml-auto sm:flex sm:basis-auto sm:justify-start sm:border-0 sm:pt-0"
         >
           <Link
             to="/"
@@ -203,8 +203,7 @@ export default function Header() {
             className={navClass(guideActive)}
           >
             <BookOpen size={15} />
-            <span className="sm:hidden">Guide</span>
-            <span className="hidden sm:inline">User Guide</span>
+            User Guide
           </Link>
         </nav>
       </div>
