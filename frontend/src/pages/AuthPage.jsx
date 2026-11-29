@@ -133,7 +133,7 @@ export default function AuthPage({ mode }) {
       }
 
       if (current.status === "taken") {
-        setLocalError("Username already taken.");
+        setLocalError("Ivalid Username.");
         return;
       }
 
@@ -178,10 +178,10 @@ export default function AuthPage({ mode }) {
 
   return (
     // Main
-    <main className="flex min-h-screen items-center justify-center bg-[#22262e] px-4 py-8 text-[#d8dee9]">
-      <div className="w-full max-w-[440px]">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#22262e] px-4 py-8 text-[#d8dee9]">
+      <div className="relative w-full max-w-[440px]">
         {/* Authentication Card */}
-        <section className="rounded-2xl border border-white/[.08] bg-[#292e38] p-5 shadow-xl shadow-black/10 sm:p-7">
+        <section className="rounded-2xl bg-[#292e38] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.18)] sm:p-7">
           {registration ? (
             <RecoveryCodeDisplay
               code={registration.recoveryCode}
@@ -191,7 +191,7 @@ export default function AuthPage({ mode }) {
           ) : (
             <>
               {/* Heading */}
-              <p className="text-xs font-semibold uppercase tracking-[.15em] text-violet-400">
+              <p className="text-xs font-semibold uppercase tracking-[.15em] text-[#A5DDE8]">
                 Your space, in focus
               </p>
 
@@ -201,7 +201,7 @@ export default function AuthPage({ mode }) {
 
               {/* Success Message */}
               {location.state?.message && (
-                <p className="mt-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+                <p className="mt-4 rounded-lg bg-emerald-500/[0.09] p-3 text-sm text-emerald-300">
                   {location.state.message}
                 </p>
               )}
@@ -213,7 +213,7 @@ export default function AuthPage({ mode }) {
                   <div className="relative">
                     <input
                       id="username"
-                      className={`${inputClass} pr-10`}
+                      className={`${inputClass} border-0 bg-[#222730] pr-10 focus:ring-2 focus:ring-[#A5DDE8]/20`}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       autoComplete="username"
@@ -319,13 +319,13 @@ export default function AuthPage({ mode }) {
                             String(checked),
                           );
                         }}
-                        className="h-4 w-4 shrink-0 cursor-pointer rounded border-[#424958] accent-violet-500"
+                        className="h-4 w-4 shrink-0 cursor-pointer rounded accent-[#A5DDE8]"
                       />
                       Remember me
                     </label>
 
                     <Link
-                      className="font-medium text-violet-400 transition-colors hover:text-violet-300 hover:underline"
+                      className="font-medium text-[#A5DDE8] transition-color hover:underline"
                       to="/forgot-password"
                     >
                       Forgot password?
@@ -337,7 +337,7 @@ export default function AuthPage({ mode }) {
                 {(error || localError) && (
                   <p
                     role="alert"
-                    className="rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300"
+                    className="rounded-lg bg-rose-500/[0.09] px-3 py-2.5 text-sm text-rose-300"
                   >
                     {localError || error}
                   </p>
@@ -347,7 +347,7 @@ export default function AuthPage({ mode }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`${buttonClass} w-full`}
+                  className={`${buttonClass} w-full border-0 shadow-sm shadow-[#A5DDE8]/5`}
                 >
                   {loading ? <Spinner /> : <ArrowRight size={16} />}
 
@@ -361,7 +361,7 @@ export default function AuthPage({ mode }) {
                   <span className="inline-flex items-center justify-center gap-1">
                     New here?
                     <Link
-                      className="font-semibold text-violet-400 transition-colors hover:text-violet-300 hover:underline"
+                      className="font-semibold text-[#A5DDE8] transition-colors hover:text-[#B9E9F0] hover:underline"
                       to="/register"
                     >
                       Create an account
@@ -371,7 +371,7 @@ export default function AuthPage({ mode }) {
                   <>
                     Already have an account?{" "}
                     <Link
-                      className="font-semibold text-violet-400 transition-colors hover:text-violet-300 hover:underline"
+                      className="font-semibold text-[#A5DDE8] transition-colors hover:text-[#B9E9F0] hover:underline"
                       to="/login"
                     >
                       Sign in

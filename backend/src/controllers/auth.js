@@ -24,7 +24,7 @@ export const checkUsernameAvailability = asyncHandler(async (req, res) => {
   const exists = await User.exists({ username: req.query.username });
   res.json({
     available: !exists,
-    message: exists ? "Username already taken." : "Username is available.",
+    message: exists ? "Invalid Username." : "Username is available.",
   });
 });
 export const login = asyncHandler(async (req, res) => {

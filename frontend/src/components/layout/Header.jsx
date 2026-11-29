@@ -87,7 +87,7 @@ export default function Header() {
           aria-label="todo home"
           className="group order-1 mr-1 flex shrink-0 items-center gap-2 sm:mr-2"
         >
-          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 motion-reduce:transition-none">
+          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-300 to-cyan-600 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 motion-reduce:transition-none">
             <ClipboardCheck size={21} strokeWidth={2.2} />
           </span>
 

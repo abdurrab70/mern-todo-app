@@ -12,12 +12,18 @@
 
    --color-text-primary: #d8dee9;
    --color-text-secondary: #a0a9b8;
+
    --color-accent: #a78bfa;
+   --color-cyan: #A5DDE8;
+   --color-cyan-hover: #B9E9F0;
+   --color-cyan-text: #20323A;
+
    --color-success: #7ccba2;
    --color-warning: #e5b567;
 
    --color-border: rgba(216, 222, 233, 0.09);
    --color-border-strong: rgba(216, 222, 233, 0.15);
+   --color-cyan-border: rgba(165, 221, 232, 0.15);
 }
 
 * {
@@ -75,15 +81,17 @@ button:disabled {
 }
 
 ::selection {
-   background: rgba(167, 139, 250, 0.28);
-   color: #f0eaff;
+   background: rgba(165, 221, 232, 0.22);
+   color: #e8f8fa;
 }
 
+/* Soft cyan keyboard focus */
 :focus-visible {
-   outline: 2px solid var(--color-accent);
-   outline-offset: 3px;
+   outline: 1px solid var(--color-cyan);
+   outline-offset: 2px;
 }
 
+/* Scrollbar */
 ::-webkit-scrollbar {
    width: 10px;
    height: 10px;
@@ -103,6 +111,7 @@ button:disabled {
    background: #596272;
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
 
    *,

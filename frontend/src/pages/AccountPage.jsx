@@ -113,10 +113,6 @@ export default function AccountPage() {
       <main className="mx-auto max-w-5xl px-4 pb-14 pt-8 sm:px-6">
         {/* Page heading */}
         <div className="border-b border-[#30363d] pb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
-            Workspace / Settings
-          </p>
-
           <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             Account & security
           </h1>

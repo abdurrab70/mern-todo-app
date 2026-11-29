@@ -47,9 +47,7 @@ const sections = [
           description. Choose a priority and status, then select the plus button
           to create it.
         </p>
-        <p>
-          New items default to Medium priority and Pending status.
-        </p>
+        <p>New items default to Medium priority and Pending status.</p>
       </>
     ),
   },
@@ -139,7 +137,7 @@ const sections = [
     ),
   },
   {
-    id: "actions",
+    id: "three-dot-menu",
     title: "The three-dot menu",
     icon: MoreHorizontal,
     content: (
@@ -228,30 +226,35 @@ const sections = [
 export default function GuidePage() {
   const location = useLocation();
 
-  // Scroll to the selected section when using guide sidebar links.
-  // When entering the guide without a hash, always start at the top.
+  // Navigate to the requested section after the page has rendered.
   useEffect(() => {
-    if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-
-      if (target) {
-        target.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-            .matches
-            ? "auto"
-            : "smooth",
-          block: "start",
-        });
-      }
-
+    if (!location.hash) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "auto",
+      });
       return;
     }
 
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "auto",
+    const targetId = decodeURIComponent(location.hash.slice(1));
+
+    const frameId = requestAnimationFrame(() => {
+      const target = document.getElementById(targetId);
+
+      if (!target) return;
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
     });
+
+    return () => cancelAnimationFrame(frameId);
   }, [location.pathname, location.hash]);
 
   return (
