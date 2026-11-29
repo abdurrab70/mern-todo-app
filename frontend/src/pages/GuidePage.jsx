@@ -2,6 +2,7 @@ import {
   BookOpen,
   CheckCircle2,
   CircleHelp,
+  Eye,
   Filter,
   KeyRound,
   LayoutDashboard,
@@ -110,7 +111,7 @@ const sections = [
   {
     id: "actions",
     title: "Todo actions",
-    icon: MoreHorizontal,
+    icon: Eye,
     content: (
       <>
         <p>
