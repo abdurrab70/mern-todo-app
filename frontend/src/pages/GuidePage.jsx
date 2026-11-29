@@ -261,7 +261,7 @@ export default function GuidePage() {
       <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         {/* Page Hero */}
         <div className="rounded-2xl border border-white/[0.075] bg-[#292e38] px-6 py-8 shadow-sm sm:px-9 sm:py-10">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-400">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-50">
             <BookOpen size={16} />
             The Todo guide
           </div>
@@ -309,7 +309,7 @@ export default function GuidePage() {
                 className="scroll-mt-5 border-b border-white/[0.075] py-8 last:border-0"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/15 bg-violet-400/10 text-violet-300">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/15 bg-violet-100/10 text-violet-300">
                     <Icon size={19} />
                   </span>
 

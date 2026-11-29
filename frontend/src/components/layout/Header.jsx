@@ -87,12 +87,12 @@ export default function Header() {
           aria-label="todo home"
           className="group order-1 mr-1 flex shrink-0 items-center gap-2 sm:mr-2"
         >
-          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 group-hover:from-violet-400 group-hover:to-violet-600 motion-reduce:transition-none">
+          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 motion-reduce:transition-none">
             <ClipboardCheck size={21} strokeWidth={2.2} />
           </span>
 
           <span className="text-[17px] font-bold tracking-tight text-[#e1e6ef] sm:text-xl">
-            To<span className="text-violet-300"> Do</span>
+            To Do
           </span>
         </Link>
 
