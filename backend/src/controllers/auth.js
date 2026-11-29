@@ -83,7 +83,7 @@ export const resetPassword = asyncHandler(async (req, res) => {
   todoSessionCookie(res);
   res.json({
     message:
-      "Password reset. Sign in with your new password, then generate a new recovery code in account settings.",
+      "Password reset. Sign in with your new password.",
   });
 });
 export const changePassword = asyncHandler(async (req, res) => {
