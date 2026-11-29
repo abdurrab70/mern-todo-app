@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Plus,
-  Check,
-  X,
-  ChevronDown,
-  ChevronUp,
-  AlignLeft,
-} from "lucide-react";
+import { Plus, Check, X } from "lucide-react";
 
 import {
   Field,
@@ -25,7 +18,7 @@ const blank = {
 
 export default function TodoForm({ editing, onCancel, onSave, busy }) {
   const [values, setValues] = useState(blank);
-  const [showDescription, setShowDescription] = useState(false);
+  const [descriptionFocused, setDescriptionFocused] = useState(false);
   const input = useRef(null);
 
   useEffect(() => {
@@ -39,11 +32,11 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
         status: editing.status,
       });
 
-      setShowDescription(Boolean(description));
+      setDescriptionFocused(false);
       input.current?.focus();
     } else {
       setValues(blank);
-      setShowDescription(false);
+      setDescriptionFocused(false);
     }
   }, [editing]);
 
@@ -66,9 +59,13 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
     if (saved) {
       setValues(blank);
-      setShowDescription(false);
+      setDescriptionFocused(false);
     }
   }
+
+  const fieldClass = `${inputClass} !h-10 !min-h-10 !border-0 !bg-[#323845] !text-[#D8DEE9] !shadow-none !outline-none focus:!border-0 focus:!ring-0 focus:!outline-none focus:!bg-[#38414F] placeholder:!text-[#858F9F]`;
+
+  const wrapperClass = "flex min-w-0 flex-col justify-end";
 
   return (
     <section
@@ -78,7 +75,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-violet-400/15 bg-violet-400/[.09] text-violet-300">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-300">
               {editing ? <Check size={16} /> : <Plus size={17} />}
             </span>
 
@@ -108,28 +105,59 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
       <form
         onSubmit={submit}
-        className="mt-4 grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-12 lg:items-end"
+        className="mt-4 grid grid-cols-6 items-end gap-3 sm:gap-3.5 lg:grid-cols-12"
       >
-        <div className="col-span-2 lg:col-span-3">
-          <Field label="Title" id="todo-title">
-            <input
-              ref={input}
-              id="todo-title"
-              className={inputClass}
-              value={values.title}
-              onChange={change("title")}
-              placeholder="What needs doing?"
-              maxLength={160}
-              required
-            />
-          </Field>
+        {/* Title */}
+        <div className="col-span-6 flex min-w-0 flex-col lg:col-span-3">
+          <label
+            htmlFor="todo-title"
+            className="mb-1.5 text-sm font-medium text-[#c3cad6]"
+          >
+            Title
+          </label>
+
+          <input
+            ref={input}
+            id="todo-title"
+            className={fieldClass}
+            value={values.title}
+            onChange={change("title")}
+            placeholder="What needs doing?"
+            maxLength={160}
+            required
+          />
         </div>
 
-        <div className="min-w-0 lg:col-span-2">
+        {/* Description */}
+        <div className="col-span-6 flex min-w-0 flex-col lg:col-span-3">
+          <label
+            htmlFor="todo-description"
+            className="mb-1.5 text-sm font-medium text-[#c3cad6]"
+          >
+            Description
+          </label>
+
+          <textarea
+            id="todo-description"
+            rows={1}
+            maxLength={2000}
+            placeholder="Optional details"
+            value={values.description}
+            onChange={change("description")}
+            onFocus={() => setDescriptionFocused(true)}
+            onBlur={() => setDescriptionFocused(false)}
+            className={`${fieldClass} resize-y !leading-5 transition-[height,background-color] duration-200 ${
+              descriptionFocused ? "!h-24 !min-h-24" : "!h-10 !min-h-10"
+            }`}
+          />
+        </div>
+
+        {/* Priority */}
+        <div className={`col-span-2 lg:col-span-2 ${wrapperClass}`}>
           <Field label="Priority" id="todo-priority">
             <select
               id="todo-priority"
-              className={inputClass}
+              className={fieldClass}
               value={values.priority}
               onChange={change("priority")}
             >
@@ -140,11 +168,12 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
           </Field>
         </div>
 
-        <div className="min-w-0 lg:col-span-2">
+        {/* Status */}
+        <div className={`col-span-2 lg:col-span-2 ${wrapperClass}`}>
           <Field label="Status" id="todo-status">
             <select
               id="todo-status"
-              className={inputClass}
+              className={fieldClass}
               value={values.status}
               onChange={change("status")}
             >
@@ -155,56 +184,13 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
           </Field>
         </div>
 
-        <div className="col-span-2 lg:col-span-3">
-          <button
-            type="button"
-            aria-expanded={showDescription}
-            aria-controls="todo-description-wrap"
-            onClick={() => setShowDescription((current) => !current)}
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-md text-xs font-medium text-[#a0a9b8] transition-colors hover:text-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 sm:hidden"
-          >
-            <AlignLeft size={14} />
-            {showDescription
-              ? "Hide description"
-              : "Add description (optional)"}
-            {showDescription ? (
-              <ChevronUp size={14} />
-            ) : (
-              <ChevronDown size={14} />
-            )}
-          </button>
-
-          <div
-            id="todo-description-wrap"
-            className={`${showDescription ? "block" : "hidden"} sm:block`}
-          >
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="todo-description"
-                className="hidden text-sm font-medium text-[#c3cad6] sm:block"
-              >
-                Description
-              </label>
-
-              <textarea
-                id="todo-description"
-                className={`${inputClass} h-10 min-h-10 resize-y`}
-                rows={1}
-                maxLength={2000}
-                placeholder="Optional details"
-                value={values.description}
-                onChange={change("description")}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="col-span-2 lg:col-span-2">
+        {/* Create / Update */}
+        <div className={`col-span-2 lg:col-span-2 ${wrapperClass}`}>
           <button
             type="submit"
             disabled={busy}
             aria-label={editing ? "Update todo" : "Create todo"}
-            className={`${buttonClass} w-full !min-h-10`}
+            className={`${buttonClass} !h-10 !min-h-10 w-full !border-0 !bg-[#A5DDE8] !text-[#20323A] !shadow-none transition-colors hover:!bg-[#B9E9F0] disabled:!bg-[#A5DDE8]/50`}
           >
             {busy ? (
               <Spinner />
@@ -214,7 +200,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
               <Plus size={17} />
             )}
 
-            <span>{editing ? "Update todo" : "Create todo"}</span>
+            <span>{editing ? "Update" : "Create"}</span>
           </button>
         </div>
       </form>

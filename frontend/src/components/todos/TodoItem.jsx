@@ -316,7 +316,7 @@ export default function TodoItem({
           >
             <header className="flex shrink-0 items-start justify-between gap-4 border-b border-white/[.075] px-4 py-4 sm:px-5">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-violet-300">
+                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#A5DDE8]">
                   Todo details
                 </p>
 
@@ -419,7 +419,7 @@ export default function TodoItem({
                   setShowDetails(false);
                   onEdit(todo);
                 }}
-                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-violet-400/20 bg-violet-500 px-3.5 py-2 text-sm font-semibold text-[#171521] transition-colors hover:bg-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-violet-400/20 bg-[#A8DDE8] px-3.5 py-2 text-sm font-semibold text-[#171521] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
               >
                 <Pencil size={14} />
                 Edit todo

@@ -48,8 +48,7 @@ const sections = [
           to create it.
         </p>
         <p>
-          New items default to Medium priority and Pending status. Each one
-          receives a unique ID such as <strong>TODO-0001</strong>.
+          New items default to Medium priority and Pending status.
         </p>
       </>
     ),
@@ -262,7 +261,7 @@ export default function GuidePage() {
       <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         {/* Page Hero */}
         <div className="rounded-2xl border border-white/[0.075] bg-[#292e38] px-6 py-8 shadow-sm sm:px-9 sm:py-10">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-400">
             <BookOpen size={16} />
             The Todo guide
           </div>
