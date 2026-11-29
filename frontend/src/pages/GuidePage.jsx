@@ -109,6 +109,37 @@ const sections = [
   },
   {
     id: "actions",
+    title: "Todo actions",
+    icon: MoreHorizontal,
+    content: (
+      <>
+        <p>
+          Open the three-dot button beside a todo to access its available
+          actions:
+        </p>
+        <ul>
+          <li>
+            <strong>View:</strong> Select the eye icon to open and view the
+            todo's full details.
+          </li>
+          <li>
+            <strong>Edit:</strong> Open the todo details and select Edit to
+            update its title, description, priority or status.
+          </li>
+          <li>
+            <strong>Change status or priority:</strong> Update the todo directly
+            from its available actions.
+          </li>
+          <li>
+            <strong>Delete:</strong> Remove a todo after confirmation. Deleted
+            todos cannot be restored.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "actions",
     title: "The three-dot menu",
     icon: MoreHorizontal,
     content: (
