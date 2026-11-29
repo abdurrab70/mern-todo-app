@@ -95,7 +95,7 @@ export default function AuthPage({ mode }) {
     }, 350);
 
     return () => {
-      todoTimeout(timer);
+      clearTimeout(timer);
       controller.abort();
     };
   }, [mode, key, username]);

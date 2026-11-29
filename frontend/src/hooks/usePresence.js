@@ -17,7 +17,7 @@ export function usePresence(show) {
     }
     return () => {
       cancelAnimationFrame(frame);
-      todoTimeout(timer);
+      clearTimeout(timer);
     };
   }, [show]);
   return { mounted, visible };
