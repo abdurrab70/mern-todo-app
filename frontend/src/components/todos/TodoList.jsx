@@ -32,6 +32,11 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
     filters.search || filters.priority || filters.status,
   );
 
+  const filterClass = `${inputClass} !h-10 min-w-0 !border-0 !bg-[#323845] !px-3 !text-xs !text-[#D8DEE9] !shadow-none !outline-none focus:!border-0 focus:!ring-0 focus:!outline-none focus:!bg-[#38414F] sm:!text-sm`;
+
+  const actionClass =
+    "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-cyan-400/10 px-3 py-2 text-xs font-medium text-cyan-300 transition-colors hover:bg-cyan-400/15 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm";
+
   return (
     <section
       id="todos"
@@ -40,10 +45,10 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       <div className="px-3.5 py-4 sm:px-5 sm:py-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-[#e1e6ef] sm:text-base">
+            <h2 className="text-sm font-semibold tracking-tight text-[#A8DDE8] sm:text-base">
               Your todos{" "}
-              <span className="text-xs font-normal text-[#929dad] sm:text-sm">
-                {loading ? "" : `(${total})`}
+              <span className="text-xs font-normal text-[#A8DDE8] sm:text-sm">
+                {loading ? "" : `( ${total} )`}
               </span>
             </h2>
 
@@ -58,6 +63,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+          {/* Search */}
           <div className="relative col-span-2 min-w-0 lg:col-span-1">
             <Search
               size={16}
@@ -71,24 +77,25 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               placeholder="Search your todos..."
               value={filters.search}
               onChange={change("search")}
-              className={`${inputClass} !h-10 !pl-9 !pr-9 !text-xs sm:!text-sm`}
+              className={`${filterClass} !pl-9 !pr-9`}
             />
 
             {filters.search && (
               <button
                 type="button"
-                aria-label="todo search"
+                aria-label="Clear search"
                 onClick={() => dispatch(setFilters({ search: "" }))}
-                className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-white/[.06] hover:text-[#e1e6ef]"
+                className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-[#929dad] transition-colors hover:bg-cyan-400/10 hover:text-cyan-300"
               >
                 <X size={15} />
               </button>
             )}
           </div>
 
+          {/* Priority */}
           <select
             aria-label="Filter by priority"
-            className={`${inputClass} !h-10 min-w-0 !px-2 !text-xs sm:!px-3 sm:!text-sm`}
+            className={filterClass}
             value={filters.priority}
             onChange={change("priority")}
           >
@@ -98,9 +105,10 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             ))}
           </select>
 
+          {/* Status */}
           <select
             aria-label="Filter by status"
-            className={`${inputClass} !h-10 min-w-0 !px-2 !text-xs sm:!px-3 sm:!text-sm`}
+            className={filterClass}
             value={filters.status}
             onChange={change("status")}
           >
@@ -110,9 +118,10 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             ))}
           </select>
 
+          {/* Sort */}
           <select
             aria-label="Sort todos"
-            className={`${inputClass} !h-10 min-w-0 !px-2 !text-xs sm:!px-3 sm:!text-sm`}
+            className={`${filterClass} col-span-2 lg:col-span-1`}
             value={filters.sort}
             onChange={change("sort")}
           >
@@ -120,14 +129,15 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             <option value="oldest">Oldest first</option>
           </select>
 
+          {/* Clear filters */}
           <button
             type="button"
             disabled={!hasFilters && filters.sort === "newest"}
             onClick={() => dispatch(todoFilters())}
-            className={`${secondaryClass} col-span-2 w-full !min-h-10 !py-2 text-xs sm:col-span-2 sm:text-sm lg:col-span-1 lg:w-auto`}
+            className={`${actionClass} col-span-2 w-full lg:col-span-1 lg:w-auto`}
           >
             <RotateCcw size={14} />
-            todo
+            Clear
           </button>
         </div>
       </div>
@@ -135,7 +145,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       {loading ? (
         <div
           aria-label="Loading todos"
-          className="space-y-4 border-t border-white/[.07] p-4 sm:p-6"
+          className="space-y-4 border-t border-white/[.06] p-4 sm:p-6"
         >
           {[1, 2, 3].map((item) => (
             <div
@@ -151,14 +161,14 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       ) : error ? (
         <div
           role="alert"
-          className="border-t border-white/[.07] p-6 text-center sm:p-8"
+          className="border-t border-white/[.06] p-6 text-center sm:p-8"
         >
           <p className="text-sm text-rose-300">{error}</p>
 
           <button
             type="button"
             onClick={() => dispatch(fetchTodos())}
-            className={`${secondaryClass} mt-4`}
+            className={`${actionClass} mt-4`}
           >
             <RefreshCw size={15} />
             Try again
@@ -176,8 +186,8 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           />
         ))
       ) : (
-        <div className="border-t border-white/[.07] px-5 py-8 text-center sm:px-6 sm:py-10">
-          <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl border border-white/[.06] bg-[#323845] text-violet-300">
+        <div className="border-t border-white/[.06] px-5 py-8 text-center sm:px-6 sm:py-10">
+          <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-cyan-400/[.08] text-cyan-300">
             <ClipboardList size={21} />
           </div>
 
@@ -195,9 +205,9 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             <button
               type="button"
               onClick={() => dispatch(todoFilters())}
-              className="mt-3 text-sm font-semibold text-violet-300 transition-colors hover:text-violet-200"
+              className="mt-3 text-sm font-semibold text-cyan-100 transition-colors hover:text-cyan-200"
             >
-              todo
+              Clear filters
             </button>
           )}
         </div>
@@ -206,7 +216,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       {pages > 1 && (
         <nav
           aria-label="Todo pages"
-          className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[.07] px-3.5 py-3.5 sm:px-5 sm:py-4"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[.06] px-3.5 py-3.5 sm:px-5 sm:py-4"
         >
           <span className="text-xs text-[#a0a9b8] sm:text-sm">
             Page {filters.page} of {pages}
@@ -218,7 +228,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               aria-label="Previous page"
               disabled={filters.page <= 1 || loading}
               onClick={() => dispatch(setFilters({ page: filters.page - 1 }))}
-              className={`${secondaryClass} !min-h-9 !px-2.5 !py-1 text-xs sm:!px-3 sm:text-sm`}
+              className={`${actionClass} !min-h-9 !px-2.5 !py-1`}
             >
               <ChevronLeft size={16} />
               Previous
@@ -229,7 +239,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               aria-label="Next page"
               disabled={filters.page >= pages || loading}
               onClick={() => dispatch(setFilters({ page: filters.page + 1 }))}
-              className={`${secondaryClass} !min-h-9 !px-2.5 !py-1 text-xs sm:!px-3 sm:text-sm`}
+              className={`${actionClass} !min-h-9 !px-2.5 !py-1`}
             >
               Next
               <ChevronRight size={16} />
