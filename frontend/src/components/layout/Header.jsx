@@ -92,7 +92,7 @@ export default function Header() {
           </span>
 
           <span className="text-[17px] font-bold tracking-tight text-[#e1e6ef] sm:text-xl">
-            Clear<span className="text-violet-300">List</span>
+            To<span className="text-violet-300">Do</span>
           </span>
         </Link>
 

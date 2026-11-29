@@ -152,9 +152,6 @@ export default function DashboardPage() {
             <p className="text-sm font-medium text-[#c3cad6] sm:text-base">
               Welcome back, {user.username} 👋
             </p>
-            <p className="mt-1 text-xs text-[#929dad]">
-              Keep your tasks organized and moving forward.
-            </p>
           </div>
 
           <p className="text-[10px] font-medium text-[#929dad] sm:text-xs">
