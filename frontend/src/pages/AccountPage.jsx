@@ -22,14 +22,14 @@ import Header from "../components/layout/Header";
 import RecoveryCodeDisplay from "../components/auth/RecoveryCodeDisplay";
 
 const cardClass =
-  "rounded-2xl border border-[#30363d] bg-[#161b22] p-5 shadow-sm sm:p-6";
+  "rounded-2xl border border-white/[.075] bg-[#292e38] p-5 shadow-sm shadow-black/[.06] sm:p-6";
 
 const iconBoxClass =
-  "grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#30363d] bg-[#21262d] text-violet-300";
+  "grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/15 bg-violet-400/[.09] text-violet-300";
 
-const headingClass = "text-base font-semibold text-[#e6edf3]";
+const headingClass = "text-base font-semibold text-[#e1e6ef]";
 
-const descriptionClass = "mt-1 text-sm leading-6 text-[#8b949e]";
+const descriptionClass = "mt-1 text-sm leading-6 text-[#a0a9b8]";
 
 export default function AccountPage() {
   const user = useSelector((state) => state.auth.user);

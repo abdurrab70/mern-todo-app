@@ -13,14 +13,14 @@ const cards = [
 ];
 
 const cardAccent = {
-  "Total Todos": "text-sky-300",
-  Pending: "text-amber-300",
-  "In Progress": "text-blue-300",
-  Done: "text-emerald-300",
-  Low: "text-slate-300",
-  Medium: "text-sky-300",
-  High: "text-orange-300",
-  Urgent: "text-rose-300",
+  "Total Todos": "text-[#c4b5fd]",
+  Pending: "text-[#e5b567]",
+  "In Progress": "text-[#91b8ed]",
+  Done: "text-[#7ccba2]",
+  Low: "text-[#a0a9b8]",
+  Medium: "text-[#91b8ed]",
+  High: "text-[#e5b567]",
+  Urgent: "text-[#ef9a9e]",
 };
 
 export default function Stats() {
@@ -55,19 +55,18 @@ export default function Stats() {
               aria-pressed={
                 type === "total" ? !filters.priority && !filters.status : active
               }
-              className={`flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-0.5 py-1.5 text-center transition duration-150 hover:border-sky-400/40 hover:bg-slate-800/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 motion-reduce:transition-none sm:min-h-[76px] sm:gap-1 sm:px-2 sm:py-2 ${
+              className={`flex min-h-[62px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-0.5 py-2 text-center transition-colors duration-150 hover:border-violet-400/30 hover:bg-[#323845] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 motion-reduce:transition-none sm:min-h-[76px] sm:gap-1 sm:px-2 ${
                 active
-                  ? "border-sky-400/60 bg-sky-400/[.08]"
-                  : "border-white/[.08] bg-[#1c2633]"
+                  ? "border-violet-400/40 bg-violet-400/[.09]"
+                  : "border-white/[.07] bg-[#292e38]"
               }`}
             >
-              <span className="break-words text-[9px] font-medium leading-3 text-slate-400 sm:text-xs sm:leading-4">
+              <span className="break-words text-[9px] font-medium leading-3 text-[#a0a9b8] sm:text-xs sm:leading-4">
                 {label}
               </span>
+
               <span
-                className={`text-base font-semibold leading-5 tabular-nums sm:text-xl sm:leading-6 ${
-                  cardAccent[label]
-                }`}
+                className={`text-base font-semibold leading-5 tabular-nums sm:text-xl sm:leading-6 ${cardAccent[label]}`}
               >
                 {value}
               </span>

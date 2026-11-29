@@ -142,18 +142,22 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#151b24] text-slate-100">
+    <div className="min-h-screen bg-[#22262e] text-[#d8dee9]">
       <Header />
 
-      <main className="mx-auto max-w-7xl space-y-3 px-3 pb-8 pt-3 sm:space-y-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-4 px-3 pb-8 pt-4 sm:space-y-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8">
+        {/* Welcome section */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="mt-0.5 text-md text-slate-300 sm:mt-1 sm:text-sm">
-              Welcome back, {user.username}👋
+            <p className="text-sm font-medium text-[#c3cad6] sm:text-base">
+              Welcome back, {user.username} 👋
+            </p>
+            <p className="mt-1 text-xs text-[#929dad]">
+              Keep your tasks organized and moving forward.
             </p>
           </div>
 
-          <p className="text-[10px] font-medium text-slate-400 sm:text-xs">
+          <p className="text-[10px] font-medium text-[#929dad] sm:text-xs">
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
               month: "short",
@@ -162,17 +166,19 @@ export default function DashboardPage() {
           </p>
         </div>
 
+        {/* Mobile shortcuts */}
         <div className="flex gap-2 sm:hidden">
           <a
             href="#todo-form"
-            className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-violet-400/20 bg-violet-500/10 px-3 text-xs font-semibold text-violet-300 transition-colors hover:bg-violet-500/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-violet-400/20 bg-violet-400/10 px-3 text-xs font-semibold text-violet-200 transition-colors hover:bg-violet-400/[.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
           >
             <Plus size={15} />
             Create todo
           </a>
+
           <a
             href="#todos"
-            className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/[.08] bg-[#1c2633] px-3 text-xs font-semibold text-slate-300 transition-colors hover:bg-slate-700/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/[.08] bg-[#292e38] px-3 text-xs font-semibold text-[#c3cad6] transition-colors hover:bg-[#323845] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
           >
             <ListTodo size={15} />
             View todos

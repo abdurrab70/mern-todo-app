@@ -74,12 +74,12 @@ export default function Header() {
   const navClass = (active) =>
     `inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors duration-150 sm:px-3.5 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 motion-reduce:transition-none ${
       active
-        ? "bg-violet-500/15 text-violet-300"
-        : "text-slate-400 hover:bg-white/[.06] hover:text-slate-100"
+        ? "bg-violet-400/10 text-violet-200"
+        : "text-[#a0a9b8] hover:bg-white/[.045] hover:text-[#e1e6ef]"
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[.07] bg-[#161b22]/95 shadow-sm shadow-black/10 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/[.07] bg-[#1f232b]/95 shadow-sm shadow-black/10 backdrop-blur-xl">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-2 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-0 lg:px-8">
         {/* Brand */}
         <Link
@@ -87,13 +87,12 @@ export default function Header() {
           aria-label="ClearList home"
           className="group order-1 mr-1 flex shrink-0 items-center gap-2 sm:mr-2"
         >
-          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-500 via-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-950/30 transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none">
-            <span className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
-            <ClipboardCheck size={21} strokeWidth={2.2} className="relative" />
+          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 group-hover:from-violet-400 group-hover:to-violet-600 motion-reduce:transition-none">
+            <ClipboardCheck size={21} strokeWidth={2.2} />
           </span>
 
-          <span className="text-[17px] font-bold tracking-tight text-slate-100 sm:text-xl">
-            Clear<span className="text-violet-400">List</span>
+          <span className="text-[17px] font-bold tracking-tight text-[#e1e6ef] sm:text-xl">
+            Clear<span className="text-violet-300">List</span>
           </span>
         </Link>
 
@@ -107,21 +106,21 @@ export default function Header() {
             onClick={() => setOpen((previous) => !previous)}
             className={`flex h-10 items-center gap-2 rounded-xl border px-1.5 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:px-2 ${
               open
-                ? "border-violet-400/30 bg-violet-500/10"
-                : "border-transparent hover:border-white/[.07] hover:bg-white/[.05]"
+                ? "border-violet-400/25 bg-violet-400/10"
+                : "border-transparent hover:border-white/[.07] hover:bg-white/[.04]"
             }`}
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-violet-300/15 bg-gradient-to-br from-violet-500/25 to-indigo-500/20 text-sm font-bold text-violet-200">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-violet-300/15 bg-violet-400/10 text-sm font-bold text-violet-200">
               {initial}
             </span>
 
-            <span className="hidden max-w-28 truncate text-sm font-medium text-slate-300 md:block">
+            <span className="hidden max-w-28 truncate text-sm font-medium text-[#c3cad6] md:block">
               {username}
             </span>
 
             <ChevronDown
               size={15}
-              className={`text-slate-500 transition-transform duration-200 ${
+              className={`text-[#929dad] transition-transform duration-200 ${
                 open ? "rotate-180" : ""
               }`}
             />
@@ -130,55 +129,52 @@ export default function Header() {
           {mounted && (
             <div
               aria-hidden={!open}
-              className={`absolute right-0 top-full z-50 mt-2 w-[min(248px,calc(100vw-24px))] origin-top-right rounded-xl border border-slate-700/80 bg-[#202633] p-1.5 shadow-2xl shadow-black/30 transition-all duration-150 ease-out motion-reduce:transition-none ${
+              className={`absolute right-0 top-full z-50 mt-2 w-[min(248px,calc(100vw-24px))] origin-top-right rounded-xl border border-[#454c59] bg-[#323845] p-1.5 shadow-xl shadow-black/20 transition-all duration-150 ease-out motion-reduce:transition-none ${
                 visible
                   ? "translate-y-0 scale-100 opacity-100"
                   : "pointer-events-none -translate-y-1 scale-95 opacity-0"
               }`}
             >
-              {/* Profile information */}
               <div className="flex items-center gap-3 border-b border-white/[.07] px-3 py-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-violet-300/15 bg-violet-500/15 text-sm font-bold text-violet-200">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-violet-300/15 bg-violet-400/10 text-sm font-bold text-violet-200">
                   {initial}
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-slate-500">Signed in as</p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-slate-100">
+                  <p className="text-[11px] text-[#929dad]">Signed in as</p>
+                  <p className="mt-0.5 truncate text-sm font-semibold text-[#e1e6ef]">
                     {username}
                   </p>
                 </div>
               </div>
 
-              {/* Menu links */}
               <div className="space-y-0.5 pt-1">
                 <Link
                   to="/account"
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-300 transition-colors hover:bg-white/[.06] hover:text-white"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#c3cad6] transition-colors hover:bg-white/[.055] hover:text-[#e1e6ef]"
                 >
-                  <Settings size={16} className="shrink-0 text-slate-400" />
+                  <Settings size={16} className="shrink-0 text-[#929dad]" />
                   Account settings
                 </Link>
 
                 <Link
                   to="/guide"
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-300 transition-colors hover:bg-white/[.06] hover:text-white"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#c3cad6] transition-colors hover:bg-white/[.055] hover:text-[#e1e6ef]"
                 >
-                  <BookOpen size={16} className="shrink-0 text-slate-400" />
+                  <BookOpen size={16} className="shrink-0 text-[#929dad]" />
                   User guide
                 </Link>
               </div>
 
               <div className="my-1 border-t border-white/[.07]" />
 
-              {/* Sign out */}
               <button
                 type="button"
                 disabled={busy}
                 onClick={signout}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-rose-300 transition-colors hover:bg-rose-400/10 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-rose-300 transition-colors hover:bg-rose-400/[.08] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <LogOut size={16} className="shrink-0" />
                 {busy ? "Signing out..." : "Sign out"}

@@ -81,8 +81,8 @@ export default function ForgotPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#0d1117] px-4 py-10">
-      <section className="w-full max-w-md rounded-2xl border border-[#30363d] bg-[#161b22] p-6 text-[#e6edf3] shadow-xl shadow-black/10 sm:p-9">
+    <main className="flex min-h-screen items-center justify-center bg-[#22262e] px-4 py-10">
+      <section className="w-full max-w-md rounded-2xl border border-white/[.08] bg-[#292e38] p-6 text-[#d8dee9] shadow-xl shadow-black/10 sm:p-9">
         {/* Back Navigation */}
         <Link
           to="/login"
@@ -179,7 +179,7 @@ export default function ForgotPage() {
           <button
             type="submit"
             disabled={busy}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-violet-400/20 bg-violet-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-violet-600 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-violet-400/20 bg-violet-500 px-4 py-3 text-sm font-semibold text-[#171521] transition-colors hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? <Spinner /> : <ArrowRight size={17} />}
 

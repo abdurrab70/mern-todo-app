@@ -1,3 +1,116 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+   color-scheme: dark;
+
+   --color-app: #22262e;
+   --color-header: #1f232b;
+   --color-card: #292e38;
+   --color-elevated: #323845;
+
+   --color-text-primary: #d8dee9;
+   --color-text-secondary: #a0a9b8;
+   --color-accent: #a78bfa;
+   --color-success: #7ccba2;
+   --color-warning: #e5b567;
+
+   --color-border: rgba(216, 222, 233, 0.09);
+   --color-border-strong: rgba(216, 222, 233, 0.15);
+}
+
+* {
+   box-sizing: border-box;
+}
+
+html {
+   min-width: 320px;
+   min-height: 100%;
+   scroll-behavior: smooth;
+   scrollbar-color: #454c59 #22262e;
+   scrollbar-width: thin;
+}
+
+body {
+   min-width: 320px;
+   min-height: 100vh;
+   margin: 0;
+   background: var(--color-app);
+   color: var(--color-text-primary);
+   font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+   font-size: 14px;
+   -webkit-font-smoothing: antialiased;
+   text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+   font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+   cursor: pointer;
+}
+
+button:disabled {
+   cursor: not-allowed;
+}
+
+::selection {
+   background: rgba(167, 139, 250, 0.28);
+   color: #f0eaff;
+}
+
+:focus-visible {
+   outline: 2px solid var(--color-accent);
+   outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+   width: 10px;
+   height: 10px;
+}
+
+::-webkit-scrollbar-track {
+   background: #22262e;
+}
+
+::-webkit-scrollbar-thumb {
+   border: 2px solid #22262e;
+   border-radius: 999px;
+   background: #454c59;
+}
+
+::-webkit-scrollbar-thumb:hover {
+   background: #596272;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+   *,
+   *::before,
+   *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+   }
+}

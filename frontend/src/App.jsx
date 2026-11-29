@@ -20,7 +20,6 @@ import AccountPage from "./pages/AccountPage";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import { Spinner } from "./components/common/Controls";
 
-// Protected Route
 function Protected({ children }) {
   const user = useSelector((s) => s.auth.user);
   const location = useLocation();
@@ -32,7 +31,6 @@ function Protected({ children }) {
   );
 }
 
-// Application Routes
 function AppRoutes() {
   const dispatch = useDispatch();
   const initialized = useSelector((s) => s.auth.initialized);
@@ -43,7 +41,7 @@ function AppRoutes() {
 
   if (!initialized) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#494949] text-violet-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#22262e] text-violet-300">
         <Spinner />
       </div>
     );
@@ -87,12 +85,11 @@ function AppRoutes() {
   );
 }
 
-// Application Root
 export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        <div className="min-h-screen bg-[#4b4b4b] text-[#e6edf3] antialiased">
+        <div className="min-h-screen bg-[#22262e] text-[#d8dee9] antialiased">
           <AppRoutes />
 
           <Toaster
@@ -100,24 +97,24 @@ export default function App() {
             toastOptions={{
               duration: 3500,
               style: {
-                background: "#161b22",
-                color: "#e6edf3",
-                border: "1px solid #30363d",
-                borderRadius: "10px",
+                background: "#323845",
+                color: "#d8dee9",
+                border: "1px solid rgba(216,222,233,.12)",
+                borderRadius: "12px",
                 padding: "12px 16px",
                 fontSize: "13px",
-                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)",
+                boxShadow: "0 12px 32px rgba(0,0,0,.18)",
               },
               success: {
                 iconTheme: {
-                  primary: "#3fb950",
-                  secondary: "#161b22",
+                  primary: "#7ccba2",
+                  secondary: "#323845",
                 },
               },
               error: {
                 iconTheme: {
-                  primary: "#f85149",
-                  secondary: "#161b22",
+                  primary: "#f08b91",
+                  secondary: "#323845",
                 },
               },
             }}

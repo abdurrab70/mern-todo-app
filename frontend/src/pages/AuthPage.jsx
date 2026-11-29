@@ -175,10 +175,11 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#666666] px-4 py-8 text-[#e6edf3]">
+    // Main
+    <main className="flex min-h-screen items-center justify-center bg-[#22262e] px-4 py-8 text-[#d8dee9]">
       <div className="w-full max-w-[440px]">
         {/* Authentication Card */}
-        <section className="rounded-2xl border border-[#30363d] bg-[#343842] p-5 shadow-xl shadow-black/10 sm:p-7">
+        <section className="rounded-2xl border border-white/[.08] bg-[#292e38] p-5 shadow-xl shadow-black/10 sm:p-7">
           {registration ? (
             <RecoveryCodeDisplay
               code={registration.recoveryCode}

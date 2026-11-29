@@ -11,9 +11,9 @@ import {
   Plus,
 } from "lucide-react";
 
-import Header from "../components/layout/Header";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import Header from "../components/layout/Header";
 
 const sections = [
   {
@@ -159,9 +159,9 @@ const sections = [
     content: (
       <>
         <p>
-          Open the profile menu and choose <strong>Account settings</strong>
-          to change your password. You will need your current password. Changing
-          it signs out other sessions.
+          Open the profile menu and choose <strong>Account settings</strong> to
+          change your password. You will need your current password. Changing it
+          signs out other sessions.
         </p>
         <p>
           At registration, save the one-time recovery code in a password manager
@@ -169,7 +169,7 @@ const sections = [
           your password, so never share it.
         </p>
         <p>
-          If you forget your password, choose <strong>Forgot password?</strong>
+          If you forget your password, choose <strong>Forgot password?</strong>{" "}
           on the sign-in screen. Enter your username, recovery code and a new
           password. Using the code invalidates it and signs out existing
           sessions.
@@ -190,32 +190,32 @@ export default function GuidePage() {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-      });
-    }
+    if (!location.hash) return;
+
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
   }, [location.hash]);
 
   return (
-    <div className="min-h-screen bg-[#161b22] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#22262e] text-[#e1e6ef]">
       <Header />
 
       <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         {/* Page Hero */}
-        <div className="rounded-2xl border border-[#30363d] bg-[#161b22] px-6 py-8 sm:px-9 sm:py-10">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-400">
+        <div className="rounded-2xl border border-white/[0.075] bg-[#292e38] px-6 py-8 shadow-sm sm:px-9 sm:py-10">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
             <BookOpen size={16} />
             The Todo guide
           </div>
 
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#e6edf3] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#e1e6ef] sm:text-4xl">
             A little help, right here.
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#8b949e]">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#a0a9b8]">
             Everything you need to organize your work and keep your account
             secure.
           </p>
@@ -226,9 +226,9 @@ export default function GuidePage() {
           {/* Sidebar Navigation */}
           <nav
             aria-label="Guide sections"
-            className="rounded-2xl border border-[#30363d] bg-[#161b22] p-4 shadow-sm lg:sticky lg:top-5"
+            className="rounded-2xl border border-white/[0.075] bg-[#292e38] p-4 shadow-sm lg:sticky lg:top-5"
           >
-            <p className="px-3 py-2 text-xs font-bold uppercase tracking-[.16em] text-[#8b949e]">
+            <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#858f9f]">
               On this page
             </p>
 
@@ -237,7 +237,7 @@ export default function GuidePage() {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="rounded-lg px-3 py-2 text-sm text-[#8b949e] transition-colors duration-200 hover:bg-[#21262d] hover:text-violet-300"
+                  className="rounded-lg px-3 py-2 text-sm text-[#a0a9b8] transition-colors duration-200 hover:bg-[#323845] hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/50"
                 >
                   {section.title}
                 </a>
@@ -246,32 +246,32 @@ export default function GuidePage() {
           </nav>
 
           {/* Main Sections */}
-          <div className="rounded-2xl border border-[#30363d] bg-[#161b22] px-5 shadow-sm sm:px-8">
+          <div className="rounded-2xl border border-white/[0.075] bg-[#292e38] px-5 shadow-sm sm:px-8">
             {sections.map(({ id, title, icon: Icon, content }) => (
               <section
                 id={id}
                 key={id}
-                className="scroll-mt-5 border-b border-[#30363d] py-8 last:border-0"
+                className="scroll-mt-5 border-b border-white/[0.075] py-8 last:border-0"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/10 bg-violet-400/10 text-violet-400">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/15 bg-violet-400/10 text-violet-300">
                     <Icon size={19} />
                   </span>
 
-                  <h2 className="text-xl font-semibold tracking-tight text-[#e6edf3]">
+                  <h2 className="text-xl font-semibold tracking-tight text-[#e1e6ef]">
                     {title}
                   </h2>
                 </div>
 
-                <div className="mt-4 space-y-3 text-sm leading-7 text-[#8b949e] [&_li]:my-1 [&_strong]:font-semibold [&_strong]:text-[#c9d1d9]">
+                <div className="mt-4 space-y-3 text-sm leading-7 text-[#a0a9b8] [&_li]:my-1 [&_strong]:font-semibold [&_strong]:text-[#d8dee9]">
                   {content}
                 </div>
               </section>
             ))}
 
             {/* Helpful Tip */}
-            <div className="mb-8 flex gap-3 rounded-xl border border-[#30363d] bg-[#21262d] p-4 text-sm leading-6 text-[#c9d1d9]">
-              <CircleHelp size={18} className="mt-1 shrink-0 text-violet-400" />
+            <div className="mb-8 flex gap-3 rounded-xl border border-white/[0.075] bg-[#323845] p-4 text-sm leading-6 text-[#d8dee9]">
+              <CircleHelp size={18} className="mt-1 shrink-0 text-violet-300" />
 
               <p>
                 <strong className="font-semibold text-violet-300">Tip:</strong>{" "}

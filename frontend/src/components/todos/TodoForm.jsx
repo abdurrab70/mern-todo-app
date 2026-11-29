@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Plus, Check, X, ChevronDown, ChevronUp, AlignLeft } from "lucide-react";
+import {
+  Plus,
+  Check,
+  X,
+  ChevronDown,
+  ChevronUp,
+  AlignLeft,
+} from "lucide-react";
+
 import {
   Field,
   inputClass,
@@ -30,6 +38,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
         priority: editing.priority,
         status: editing.status,
       });
+
       setShowDescription(Boolean(description));
       input.current?.focus();
     } else {
@@ -64,14 +73,21 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
   return (
     <section
       id="todo-form"
-      className="scroll-mt-3 rounded-xl border border-white/[.08] bg-[#1c2633] p-3 shadow-sm sm:p-4"
+      className="scroll-mt-4 rounded-xl border border-white/[.075] bg-[#292e38] p-3.5 shadow-sm shadow-black/[.06] sm:p-5"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-100 sm:text-base">
-            {editing ? `Edit ${editing.serialId}` : "Add a todo"}
-          </h2>
-          <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
+          <div className="flex items-center gap-2">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-violet-400/15 bg-violet-400/[.09] text-violet-300">
+              {editing ? <Check size={16} /> : <Plus size={17} />}
+            </span>
+
+            <h2 className="text-sm font-semibold text-[#e1e6ef] sm:text-base">
+              {editing ? "Edit todo" : "Add a todo"}
+            </h2>
+          </div>
+
+          <p className="mt-1.5 text-[11px] text-[#929dad] sm:text-xs">
             {editing
               ? "Update the details of your task."
               : "Keep your next task clear and organized."}
@@ -82,7 +98,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
           <button
             type="button"
             onClick={onCancel}
-            className={`${secondaryClass} !min-h-8 shrink-0 !px-2 !py-1`}
+            className={`${secondaryClass} !min-h-8 shrink-0 !px-2.5 !py-1`}
           >
             <X size={14} />
             Cancel
@@ -92,7 +108,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
 
       <form
         onSubmit={submit}
-        className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-12 lg:items-end"
+        className="mt-4 grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-12 lg:items-end"
       >
         <div className="col-span-2 lg:col-span-3">
           <Field label="Title" id="todo-title">
@@ -145,11 +161,17 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
             aria-expanded={showDescription}
             aria-controls="todo-description-wrap"
             onClick={() => setShowDescription((current) => !current)}
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-md text-xs font-medium text-slate-400 transition-colors hover:text-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 sm:hidden"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-md text-xs font-medium text-[#a0a9b8] transition-colors hover:text-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 sm:hidden"
           >
             <AlignLeft size={14} />
-            {showDescription ? "Hide description" : "Add description (optional)"}
-            {showDescription ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            {showDescription
+              ? "Hide description"
+              : "Add description (optional)"}
+            {showDescription ? (
+              <ChevronUp size={14} />
+            ) : (
+              <ChevronDown size={14} />
+            )}
           </button>
 
           <div
@@ -159,10 +181,11 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="todo-description"
-                className="hidden text-sm font-medium text-slate-300 sm:block"
+                className="hidden text-sm font-medium text-[#c3cad6] sm:block"
               >
                 Description
               </label>
+
               <textarea
                 id="todo-description"
                 className={`${inputClass} h-10 min-h-10 resize-y`}
@@ -190,6 +213,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
             ) : (
               <Plus size={17} />
             )}
+
             <span>{editing ? "Update todo" : "Create todo"}</span>
           </button>
         </div>

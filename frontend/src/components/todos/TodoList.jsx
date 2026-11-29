@@ -8,16 +8,19 @@ import {
   RefreshCw,
   RotateCcw,
 } from "lucide-react";
+
 import {
   setFilters,
   clearFilters,
   fetchTodos,
 } from "../../features/todos/todoSlice";
+
 import { inputClass, secondaryClass } from "../common/Controls";
 import TodoItem from "./TodoItem";
 
 export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
   const dispatch = useDispatch();
+
   const { items, total, pages, filters, loading, error } = useSelector(
     (state) => state.todos,
   );
@@ -32,34 +35,36 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
   return (
     <section
       id="todos"
-      className="scroll-mt-4 overflow-visible rounded-xl border border-white/[.08] bg-[#1c2633] shadow-sm"
+      className="scroll-mt-4 overflow-visible rounded-xl border border-white/[.075] bg-[#292e38] shadow-sm shadow-black/[.06]"
     >
-      <div className="px-3 py-3 sm:px-4 sm:py-4">
+      <div className="px-3.5 py-4 sm:px-5 sm:py-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-base">
+            <h2 className="text-sm font-semibold tracking-tight text-[#e1e6ef] sm:text-base">
               Your todos{" "}
-              <span className="text-xs font-normal text-slate-400 sm:text-sm">
+              <span className="text-xs font-normal text-[#929dad] sm:text-sm">
                 {loading ? "" : `(${total})`}
               </span>
             </h2>
-            <p className="mt-0.5 text-[11px] text-slate-500 sm:hidden">
+
+            <p className="mt-0.5 text-[11px] text-[#929dad] sm:hidden">
               Search, filter and manage your tasks.
             </p>
           </div>
 
-          <p className="hidden text-xs text-slate-500 sm:block">
+          <p className="hidden text-xs text-[#929dad] sm:block">
             Double-click a todo to edit
           </p>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
           <div className="relative col-span-2 min-w-0 lg:col-span-1">
             <Search
               size={16}
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8290a2]"
             />
+
             <input
               type="search"
               aria-label="Search todos"
@@ -68,12 +73,13 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               onChange={change("search")}
               className={`${inputClass} !h-10 !pl-9 !pr-9 !text-xs sm:!text-sm`}
             />
+
             {filters.search && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => dispatch(setFilters({ search: "" }))}
-                className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-700 hover:text-slate-100"
+                className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-white/[.06] hover:text-[#e1e6ef]"
               >
                 <X size={15} />
               </button>
@@ -136,9 +142,9 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               key={item}
               className="animate-pulse space-y-3 motion-reduce:animate-none"
             >
-              <div className="h-3 w-24 rounded bg-slate-700/70" />
-              <div className="h-4 w-2/3 rounded bg-slate-700/70" />
-              <div className="h-3 w-1/2 rounded bg-slate-700/70" />
+              <div className="h-3 w-24 rounded bg-[#454c59]/70" />
+              <div className="h-4 w-2/3 rounded bg-[#454c59]/70" />
+              <div className="h-3 w-1/2 rounded bg-[#454c59]/70" />
             </div>
           ))}
         </div>
@@ -148,6 +154,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           className="border-t border-white/[.07] p-6 text-center sm:p-8"
         >
           <p className="text-sm text-rose-300">{error}</p>
+
           <button
             type="button"
             onClick={() => dispatch(fetchTodos())}
@@ -169,23 +176,26 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           />
         ))
       ) : (
-        <div className="border-t border-white/[.07] px-5 py-7 text-center sm:px-6 sm:py-8">
-          <div className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-slate-700/60 text-sky-300">
+        <div className="border-t border-white/[.07] px-5 py-8 text-center sm:px-6 sm:py-10">
+          <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl border border-white/[.06] bg-[#323845] text-violet-300">
             <ClipboardList size={21} />
           </div>
-          <h3 className="mt-3 text-sm font-semibold text-slate-200">
+
+          <h3 className="mt-3 text-sm font-semibold text-[#d8dee9]">
             {hasFilters ? "No matching todos" : "A clear slate"}
           </h3>
-          <p className="mt-1.5 text-xs text-slate-400 sm:text-sm">
+
+          <p className="mt-1.5 text-xs text-[#a0a9b8] sm:text-sm">
             {hasFilters
               ? "Try a different search or filter."
               : "Add your first todo above to get started."}
           </p>
+
           {hasFilters && (
             <button
               type="button"
               onClick={() => dispatch(clearFilters())}
-              className="mt-3 text-sm font-semibold text-sky-300 hover:text-sky-200"
+              className="mt-3 text-sm font-semibold text-violet-300 transition-colors hover:text-violet-200"
             >
               Clear
             </button>
@@ -196,11 +206,12 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       {pages > 1 && (
         <nav
           aria-label="Todo pages"
-          className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[.07] px-3 py-3 sm:px-4 sm:py-4"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[.07] px-3.5 py-3.5 sm:px-5 sm:py-4"
         >
-          <span className="text-xs text-slate-400 sm:text-sm">
+          <span className="text-xs text-[#a0a9b8] sm:text-sm">
             Page {filters.page} of {pages}
           </span>
+
           <div className="flex gap-2">
             <button
               type="button"
@@ -212,6 +223,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
               <ChevronLeft size={16} />
               Previous
             </button>
+
             <button
               type="button"
               aria-label="Next page"
