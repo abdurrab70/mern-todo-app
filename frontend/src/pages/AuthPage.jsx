@@ -33,7 +33,9 @@ export default function AuthPage({ mode }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [remember, setRemember] = useState(false);
+  const [remember, setRemember] = useState(
+    () => localStorage.getItem("clearlist_remember") === "true",
+  );
   const [localError, setLocalError] = useState("");
   const [registration, setRegistration] = useState(null);
 
@@ -308,7 +310,15 @@ export default function AuthPage({ mode }) {
                         name="remember"
                         type="checkbox"
                         checked={remember}
-                        onChange={(e) => setRemember(e.target.checked)}
+                        // onChange={(e) => setRemember(e.target.checked)}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setRemember(checked);
+                          localStorage.setItem(
+                            "clearlist_remember",
+                            String(checked),
+                          );
+                        }}
                         className="h-4 w-4 shrink-0 cursor-pointer rounded border-[#424958] accent-violet-500"
                       />
                       Remember me
