@@ -40,7 +40,7 @@ export async function createSession(user, res, remember = false) {
 }
 
 export function todoSessionCookie(res) {
-  res.todoCookie("todo_session", options);
+  res.clearCookie("todo_session", options);
 }
 
 export const publicUser = (user) => ({

@@ -45,7 +45,7 @@ export const login = asyncHandler(async (req, res) => {
 });
 export const logout = asyncHandler(async (req, res) => {
   await Session.deleteOne({ _id: req.sessionId, userId: req.user._id });
-  clearSessionCookie(res);
+  todoSessionCookie(res);
   res.status(204).end();
 });
 export const me = (req, res) => res.json({ user: publicUser(req.user) });
