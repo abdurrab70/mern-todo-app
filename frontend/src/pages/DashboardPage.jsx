@@ -37,6 +37,31 @@ export default function DashboardPage() {
   const [mobileFormOpen, setMobileFormOpen] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
 
+  const [viewportHeight, setViewportHeight] = useState(
+    () => window.visualViewport?.height || window.innerHeight,
+  );
+
+  // Track the visible viewport, including mobile keyboard changes.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+
+    if (!viewport) return;
+
+    const updateViewport = () => {
+      setViewportHeight(viewport.height);
+    };
+
+    updateViewport();
+
+    viewport.addEventListener("resize", updateViewport);
+    viewport.addEventListener("scroll", updateViewport);
+
+    return () => {
+      viewport.removeEventListener("resize", updateViewport);
+      viewport.removeEventListener("scroll", updateViewport);
+    };
+  }, []);
+
   useEffect(() => {
     if (location.hash === "#todos" || location.hash === "#todo-form") {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({
@@ -266,7 +291,7 @@ export default function DashboardPage() {
           </a>
         </div>
 
-        <section aria-label="Todo statistics">
+        <section aria-label="Todo statistics" className="hidden sm:block">
           <Stats />
         </section>
 
@@ -290,10 +315,15 @@ export default function DashboardPage() {
         </section>
       </main>
 
-      {/* Centered mobile modal */}
+      {/* Keyboard-aware centered mobile modal */}
       {mobileFormOpen && (
         <div
-          className={`fixed inset-0 z-[60] flex items-center justify-center bg-[#111820]/75 px-4 py-6 backdrop-blur-sm transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+          style={{
+            height: `${viewportHeight}px`,
+            top: 0,
+            bottom: "auto",
+          }}
+          className={`fixed inset-x-0 z-[60] flex items-center justify-center overflow-hidden bg-[#111820]/75 px-4 py-2 backdrop-blur-sm transition-opacity duration-200 ease-out motion-reduce:transition-none ${
             modalVisible ? "opacity-100" : "opacity-0"
           }`}
           onClick={(event) => {
@@ -306,13 +336,12 @@ export default function DashboardPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="mobile-todo-modal-title"
-            className={`max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/[.08] bg-[#292e38] p-4 shadow-2xl shadow-black/30 transition-all duration-200 ease-out motion-reduce:transition-none ${
+            className={`max-h-[calc(100%-4px)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/[.08] bg-[#292e38] p-4 shadow-2xl shadow-black/30 transition-all duration-200 ease-out motion-reduce:transition-none ${
               modalVisible
                 ? "translate-y-0 scale-100 opacity-100"
                 : "translate-y-3 scale-[0.96] opacity-0"
             }`}
           >
-            {/* Modal header */}
             {/* Modal header */}
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
