@@ -59,9 +59,12 @@ export const forgot = asyncHandler(async (req, res) => {
     );
   res.json({ message: "Enter your recovery code and new password." });
 });
+
+
 export const resetPassword = asyncHandler(async (req, res) => {
   const passwordHash = await bcrypt.hash(req.body.newPassword, 12);
-  // One atomic match-and-update makes a code single-use even with concurrent reset requests.
+
+  // Recovery code remains reusable after a successful password reset.
   const user = await User.findOneAndUpdate(
     {
       username: req.body.username,
@@ -69,23 +72,25 @@ export const resetPassword = asyncHandler(async (req, res) => {
     },
     {
       $set: { passwordHash },
-      $unset: { recoveryHash: 1 },
       $inc: { sessionVersion: 1 },
     },
     { new: true },
   );
-  if (!user)
-    throw new HttpError(
-      400,
-      "Invalid username or recovery code, or the code has already been used.",
-    );
+
+  if (!user) throw new HttpError(400, "Invalid username or recovery code.");
+
+  // Revoke all existing sessions after password reset.
   await Session.deleteMany({ userId: user._id });
+
+  // Clear the current authentication cookie.
   todoSessionCookie(res);
+
   res.json({
-    message:
-      "Password reset. Sign in with your new password.",
+    message: "Password reset. Sign in with your new password.",
   });
 });
+
+
 export const changePassword = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id).select("+passwordHash");
   if (
