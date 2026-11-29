@@ -81,7 +81,9 @@ app.use(
 app.get("/", (_req, res) => {
   res
     .status(200)
-    .send("MERN-To-do-App API is running 🚀 | MongoDB Connected Successfully!");
+    .send(
+      "MERN-To-do-App API is running 🚀 | MongoDB Connected Successfully! 🚀",
+    );
 });
 
 // Health check
