@@ -24,8 +24,9 @@ const sections = [
       <>
         <p>
           Create an account with a username and password. Save the recovery code
-          shown after registration, then continue to your dashboard. To return
-          later, sign in with your username and password.
+          shown after registration in a password manager or another secure
+          place, then continue to your dashboard. To return later, sign in with
+          your username and password.
         </p>
         <p>
           To sign out, open your profile menu in the top-right corner and select{" "}
@@ -127,7 +128,8 @@ const sections = [
         <p>
           Search by title, description or ID. Combine your search with the
           priority and status filters, then sort newest or oldest first. Select
-          todo to reset search, priority, status, sorting and the current page.
+          <strong> Total Todos</strong> to reset search, priority, status,
+          sorting and the current page.
         </p>
         <p>Use the page controls at the bottom to browse longer lists.</p>
       </>
@@ -147,7 +149,7 @@ const sections = [
         <p>
           Counts update after creation, editing, status or priority changes and
           deletion. Select a status or priority card to filter the list; select
-          Total Todos to todo those filters.
+          Total Todos to reset those filters.
         </p>
       </>
     ),
@@ -163,23 +165,29 @@ const sections = [
           change your password. You will need your current password. Changing it
           signs out other sessions.
         </p>
+
         <p>
-          At registration, save the one-time recovery code in a password manager
-          or another secure place. Anyone with your username and code can reset
-          your password, so never share it.
+          When you register, save your recovery code in a password manager or
+          another secure place. The code is shown only once during registration.
+          Anyone with your username and recovery code can reset your password,
+          so never share it.
         </p>
+
         <p>
           If you forget your password, choose <strong>Forgot password?</strong>{" "}
           on the sign-in screen. Enter your username, recovery code and a new
-          password. Using the code invalidates it and signs out existing
-          sessions.
+          password. Your recovery code remains valid after a successful reset,
+          so you can use the same code again in the future. Each reset signs out
+          your existing sessions.
         </p>
+
         <p>
           After signing in, go to{" "}
           <strong>Account settings → Recovery code</strong> and enter your
-          current password to generate a replacement. It is shown once and
-          immediately invalidates any earlier code. If your password and code
-          are both lost, there is no automatic way to recover the account.
+          current password to generate a replacement. The new code is shown once
+          and immediately invalidates any earlier code. If your password and
+          recovery code are both lost, there is no automatic way to recover the
+          account.
         </p>
       </>
     ),
@@ -189,15 +197,31 @@ const sections = [
 export default function GuidePage() {
   const location = useLocation();
 
+  // Scroll to the selected section when using guide sidebar links.
+  // When entering the guide without a hash, always start at the top.
   useEffect(() => {
-    if (!location.hash) return;
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
 
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
+      if (target) {
+        target.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+      }
+
+      return;
+    }
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
     });
-  }, [location.hash]);
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen bg-[#22262e] text-[#e1e6ef]">
