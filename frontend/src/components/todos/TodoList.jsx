@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   Search,
   X,
-  ClipboardList,
+  ListTodo,
   ChevronLeft,
   ChevronRight,
   RefreshCw,
@@ -15,7 +15,7 @@ import {
   fetchTodos,
 } from "../../features/todos/todoSlice";
 
-import { inputClass, secondaryClass } from "../common/Controls";
+import { inputClass } from "../common/Controls";
 import TodoItem from "./TodoItem";
 
 export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
@@ -42,19 +42,26 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       id="todos"
       className="scroll-mt-4 overflow-visible rounded-xl border border-white/[.075] bg-[#292e38] shadow-sm shadow-black/[.06]"
     >
-      <div className="px-3.5 py-4 sm:px-5 sm:py-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold tracking-tight text-cyan-50 sm:text-base">
-              Your todos{" "}
-              <span className="text-xs font-normal text-cyan-50 sm:text-sm">
-                {loading ? "" : `( ${total} )`}
-              </span>
-            </h2>
+      {/* Header and filters */}
+      <div className="px-3 py-3.5 sm:px-5 sm:py-5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-400/[.08] text-cyan-300 sm:h-9 sm:w-9">
+              <ListTodo size={18} strokeWidth={1.8} />
+            </div>
 
-            <p className="mt-0.5 text-[11px] text-[#929dad] sm:hidden">
-              Search, filter and manage your tasks.
-            </p>
+            <div className="min-w-0">
+              <h2 className="text-sm font-semibold tracking-tight text-[#D8DEE9] sm:text-base">
+                Your todos{" "}
+                <span className="ml-0.5 text-xs font-normal text-[#929dad] sm:text-sm">
+                  {loading ? "" : `(${total})`}
+                </span>
+              </h2>
+
+              <p className="mt-0.5 text-[11px] text-[#929dad] sm:hidden">
+                Search and manage your tasks
+              </p>
+            </div>
           </div>
 
           <p className="hidden text-xs text-[#929dad] sm:block">
@@ -62,7 +69,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           </p>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-2.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
           {/* Search */}
           <div className="relative col-span-2 min-w-0 lg:col-span-1">
             <Search
@@ -121,7 +128,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           {/* Sort */}
           <select
             aria-label="Sort todos"
-            className={`${filterClass} col-span-2 lg:col-span-1`}
+            className={filterClass}
             value={filters.sort}
             onChange={change("sort")}
           >
@@ -134,7 +141,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             type="button"
             disabled={!hasFilters && filters.sort === "newest"}
             onClick={() => dispatch(todoFilters())}
-            className={`${actionClass} col-span-2 w-full lg:col-span-1 lg:w-auto`}
+            className={`${actionClass} w-full !px-2.5 sm:!px-3`}
           >
             <RotateCcw size={14} />
             Clear
@@ -142,6 +149,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
         </div>
       </div>
 
+      {/* Todo content */}
       {loading ? (
         <div
           aria-label="Loading todos"
@@ -186,9 +194,9 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           />
         ))
       ) : (
-        <div className="border-t border-white/[.06] px-5 py-8 text-center sm:px-6 sm:py-10">
+        <div className="border-t border-white/[.06] px-4 py-8 text-center sm:px-6 sm:py-10">
           <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-cyan-400/[.08] text-cyan-300">
-            <ClipboardList size={21} />
+            <ListTodo size={21} />
           </div>
 
           <h3 className="mt-3 text-sm font-semibold text-[#d8dee9]">
@@ -213,10 +221,11 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
         </div>
       )}
 
+      {/* Pagination */}
       {pages > 1 && (
         <nav
           aria-label="Todo pages"
-          className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[.06] px-3.5 py-3.5 sm:px-5 sm:py-4"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[.06] px-3 py-3 sm:px-5 sm:py-4"
         >
           <span className="text-xs text-[#a0a9b8] sm:text-sm">
             Page {filters.page} of {pages}

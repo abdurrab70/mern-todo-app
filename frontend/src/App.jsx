@@ -16,6 +16,7 @@ import ForgotPage from "./pages/ForgotPage";
 import GuidePage from "./pages/GuidePage";
 import DashboardPage from "./pages/DashboardPage";
 import AccountPage from "./pages/AccountPage";
+import OverviewPage from "./pages/OverviewPage";
 
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import { Spinner } from "./components/common/Controls";
@@ -58,6 +59,15 @@ function AppRoutes() {
         element={
           <Protected>
             <GuidePage />
+          </Protected>
+        }
+      />
+
+      <Route
+        path="/overview"
+        element={
+          <Protected>
+            <OverviewPage />
           </Protected>
         }
       />

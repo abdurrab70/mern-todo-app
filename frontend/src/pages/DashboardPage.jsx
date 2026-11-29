@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
-import { useLocation } from "react-router-dom";
-import { Plus, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Plus, X, ChartNoAxesColumnIncreasing } from "lucide-react";
 
 import Header from "../components/layout/Header";
 import Stats from "../components/dashboard/Stats";
@@ -24,6 +24,7 @@ import {
 export default function DashboardPage() {
   const location = useLocation();
   const dispatch = useDispatch();
+  const createRequestHandled = useRef(false);
 
   const user = useSelector((s) => s.auth.user);
   const filters = useSelector((s) => s.todos.filters);
@@ -196,6 +197,14 @@ export default function DashboardPage() {
     showMobileModal();
   }
 
+  // Open the create modal when navigating here from Task Overview.
+  useEffect(() => {
+    if (!location.state?.openCreateTodo || createRequestHandled.current) return;
+
+    createRequestHandled.current = true;
+    openMobileCreate();
+  }, [location.state]);
+
   function edit(todo) {
     const isMobile = window.matchMedia("(max-width: 639px)").matches;
 
@@ -282,13 +291,13 @@ export default function DashboardPage() {
             Create todo
           </button>
 
-          <a
-            href="#todos"
+          <Link
+            to="/overview"
             className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#323845] px-3 text-xs font-semibold text-[#D8DEE9] transition-colors hover:bg-[#3A4351] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
           >
-            <span className="text-[#A5DDE8]">↓</span>
-            View todos
-          </a>
+            <ChartNoAxesColumnIncreasing size={16} className="text-[#A5DDE8]" />
+            Task overview
+          </Link>
         </div>
 
         <section aria-label="Todo statistics" className="hidden sm:block">

@@ -261,12 +261,12 @@ export default function GuidePage() {
       <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         {/* Page Hero */}
         <div className="rounded-2xl border border-white/[0.075] bg-[#292e38] px-6 py-8 shadow-sm sm:px-9 sm:py-10">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-50">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-500">
             <BookOpen size={16} />
             The Todo guide
           </div>
 
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#e1e6ef] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#e1e6ef] sm:text-2xl">
             A little help, right here.
           </h1>
 
