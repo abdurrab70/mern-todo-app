@@ -1,116 +1,379 @@
-# Todo
+# Todo — Personal Task Management App
 
-The existing Todo project, refined with a compact dark-only interface and a responsive React dashboard, Redux Toolkit, an Express API and MongoDB. Sign-in uses a username and password. Account recovery uses a private, single-use recovery code.
+A modern, responsive, dark-only Todo application built with the **MERN stack**. Manage your tasks through a clean React dashboard, authenticate with a username and password, and protect account recovery with a private recovery code.
 
-## Prerequisites
+## ✨ Features
 
-- Node.js 20.19+ (Node 22 LTS recommended) and npm 10+
-- MongoDB 6+ locally, or a hosted MongoDB deployment
+- **Secure Authentication** — Username and password-based registration and sign-in.
+- **Account Recovery** — Reset forgotten passwords using a private recovery code.
+- **Recovery Code Rotation** — Generate a replacement recovery code from account settings.
+- **Session Management** — HTTP-only authentication cookies and server-side session revocation.
+- **Todo Management** — Create, view, edit, search, filter, sort and delete todos.
+- **Priority Management** — Organize tasks by Low, Medium, High and Urgent priority.
+- **Status Tracking** — Track Pending, In Progress and Done tasks.
+- **Dashboard Statistics** — View task counts and filter todos using statistics.
+- **Responsive Interface** — Compact, dark-only interface for desktop, tablet and mobile.
+- **User Data Isolation** — Each user can access only their own todos.
 
-## Install and run
+## 🛠️ Tech Stack
 
-```sh
+| Frontend | Backend | Database & Security |
+|---|---|---|
+| React | Node.js | MongoDB |
+| Vite | Express.js | Mongoose |
+| Tailwind CSS | REST API | JWT |
+| Redux Toolkit | Server-side sessions | bcrypt |
+| React Router | Cookie-based authentication | SHA-256 recovery-code hashing |
+
+## 📋 Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js 20.19+ (Node.js 22 LTS recommended)
+- npm 10+
+- MongoDB 6+ (local installation or hosted deployment)
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/abdurrab70/mern-todo-app.git
+cd todo
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
+```
+
+### 3. Configure environment variables
+
+Create environment files from the provided examples:
+
+```bash
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-Edit `backend/.env`. Set `MONGODB_URI`, `CLIENT_ORIGIN` and a unique `JWT_SECRET` at least 32 characters long. Generate a secret with:
+On Windows PowerShell, you can use:
 
-```sh
+```powershell
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env
+```
+
+### 4. Configure the backend
+
+Open `backend/.env` and configure the required values:
+
+```env
+NODE_ENV=development
+PORT=5000
+
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_unique_secret_at_least_32_characters
+CLIENT_ORIGIN=http://localhost:5173
+
+TRUST_PROXY=0
+```
+
+Generate a secure JWT secret using:
+
+```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-Start MongoDB, then run `npm run dev` from the project root. Open http://localhost:5173. Vite proxies `/api` to port 5000. Individual services can be started with `npm run dev -w backend` and `npm run dev -w frontend`.
+Never commit your `.env` files or expose your secrets.
 
-A lockfile could not be generated in the original build environment. Run `npm install` on a network-enabled machine, review and commit the generated `package-lock.json`, then use `npm ci` in future installations. This archive does not include dependencies or built assets.
+### 5. Configure the frontend
 
-## Configuration
+Open `frontend/.env`.
 
-### Backend (`backend/.env`)
+`VITE_API_URL` is optional. Leave it empty when using the development proxy or a same-origin production reverse proxy.
 
-| Variable        | Purpose                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`      | `development` or `production`. In production cookies are Secure and `CLIENT_ORIGIN` must be HTTPS.                   |
-| `PORT`          | API port, default 5000.                                                                                              |
-| `MONGODB_URI`   | MongoDB connection string. Use a dedicated database and least-privilege credentials.                                 |
-| `JWT_SECRET`    | A unique random signing secret, at least 32 characters. Never commit it. Rotating it invalidates signed sessions.    |
-| `CLIENT_ORIGIN` | Exact frontend origin, without a path or trailing slash. Used for CORS and state-changing request origin validation. |
-| `TRUST_PROXY`   | Number of trusted proxy hops, default `0`. Set to `1` only with exactly one trusted proxy in front.                  |
+For a separate API origin, configure its HTTPS URL:
 
-### Frontend (`frontend/.env`)
+```env
+VITE_API_URL=http://localhost:5173/
+```
 
-`VITE_API_URL` is optional. Leave empty for the development proxy or a same-origin production reverse proxy. If using a separate API origin, set it to that HTTPS origin, configure `CLIENT_ORIGIN` exactly, and ensure both origins are same-site so `SameSite=Lax` cookies can be sent. Never put secrets in `VITE_` variables.
+Never store private credentials or secrets in frontend environment variables.
 
-## Username and password rules
+### 6. Start the application
 
-New usernames are normalized by trimming whitespace and converting to lowercase. They must be 4 to 32 characters and may use letters, numbers, dots, underscores and hyphens. Reserved system names cannot be registered. The registration page checks availability after a short debounce; the server validates independently and MongoDB enforces uniqueness. Availability is advisory: a concurrent registration can still claim a username first. Existing accounts with shorter or now-reserved names retain access.
+Make sure MongoDB is running, then execute this command from the project root:
 
-Registration, password recovery and password changes accept passwords of at least 6 characters with no character-type requirements. Bcrypt accepts at most 72 UTF-8 bytes; longer passwords are rejected rather than silently truncated. Six-character passwords are easy to guess, so longer unique passwords are strongly recommended. Both availability and the existing recovery username check reveal whether a username exists. Rate limits are per process by default; use a shared store and additional abuse protection for a public deployment.
+```bash
+npm run dev
+```
 
-## Recovery codes
+Open the application:
 
-1. On registration the app creates a 256-bit random recovery code and displays it once. Copy it into a password manager or another secure place. It is not shown again after leaving the screen.
-2. To reset a forgotten password, choose **Forgot password?**, enter the username, then provide the recovery code and new password. The code is immediately consumed after a successful reset; old sessions are invalidated.
-3. Sign in with the new password and visit **Account settings → Recovery code**. Enter the current password to create a new code. This replaces any earlier code and is shown only once.
-4. If both password and recovery code are lost, there is no self-service recovery path. Anyone holding the code and username can reset the account, so do not share it.
+**http://localhost:5173**
 
-The database stores a SHA-256 hash of the random code, never the plaintext. Recovery requests are rate-limited. For the requested username-check workflow, the first step says when an account does not exist; this exposes username existence and should be reconsidered for a public deployment. The supplied limiter is in memory and works per process. Use a shared rate-limit store and a WAF before deploying multiple API instances.
+The frontend development server proxies `/api` requests to the backend running on port `5000`.
 
-## Migrating an earlier todo database
+You can also start the services independently:
 
-The prior version used a different user schema. Back up MongoDB and stop all app instances before migrating. After configuring `backend/.env`, run:
+```bash
+npm run dev -w backend
+npm run dev -w frontend
+```
 
-```sh
+## 🔐 Authentication & Account Recovery
+
+### Username rules
+
+- Usernames are normalized by trimming whitespace and converting characters to lowercase.
+- Minimum length: 4 characters.
+- Maximum length: 32 characters.
+- Allowed characters: letters, numbers, dots, underscores and hyphens.
+- Reserved system usernames cannot be registered.
+- Username availability is checked after a short debounce.
+- The backend independently validates usernames, and MongoDB enforces uniqueness.
+
+Username availability is advisory. Another user may claim a username before registration completes.
+
+Existing accounts with shorter or newly reserved usernames retain access.
+
+### Password rules
+
+- Minimum password length: 6 characters.
+- No mandatory character-type requirements.
+- Passwords longer than 72 UTF-8 bytes are rejected because of bcrypt's input limit.
+- Longer, unique passwords are strongly recommended.
+
+### Recovery code workflow
+
+1. During registration, the application generates a cryptographically random 256-bit recovery code.
+2. The code is displayed only once. Save it in a password manager or another secure location.
+3. If you forget your password, select **Forgot password?** on the sign-in page.
+4. Enter your username, recovery code and new password.
+5. After a successful reset, the recovery code is consumed and existing sessions are invalidated.
+6. Sign in again and visit **Account settings → Recovery code**.
+7. Enter your current password to generate a replacement code.
+
+The replacement code immediately invalidates the previous one and is displayed only once.
+
+**Important:** If both your password and recovery code are lost, there is no self-service account recovery option. Never share your recovery code.
+
+## 🗄️ Migrating an Earlier Todo Database
+
+The previous application version used a different user schema.
+
+Before migrating:
+
+- Back up your MongoDB database.
+- Stop all running application instances.
+- Configure `backend/.env`.
+- Test the migration against a restored backup first.
+
+Run:
+
+```bash
 npm run migrate:users -w backend
 ```
 
-The migration assigns each old user a unique generated username, preserves their password hash and todo ownership, removes obsolete account fields, and signs out all existing sessions. It prints an `old user ID → new username` mapping: save this output privately, distribute the appropriate username securely to each account owner, and retain the backup until migration is verified. Existing users sign in with the new username and their original password, then generate a recovery code in Account settings. This is a data-changing script, so test it on a restored backup first. Do not run it against a live, concurrently changing database.
+The migration:
 
-## Production build and deployment
+- Assigns each existing user a unique generated username.
+- Preserves password hashes and todo ownership.
+- Removes obsolete account fields.
+- Invalidates existing sessions.
 
-```sh
+The script prints an `old user ID → new username` mapping. Save this output privately and securely provide each account owner with their new username.
+
+Keep the database backup until migration has been fully verified.
+
+**Do not run the migration against a live database with concurrent application activity.**
+
+## 🧪 Testing
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+To enable MongoDB integration tests, provide a disposable test database:
+
+```bash
+TEST_MONGODB_URI=mongodb://127.0.0.1:27017/todo npm test
+```
+
+The MongoDB integration suite is skipped when `TEST_MONGODB_URI` is not configured.
+
+### Test coverage
+
+The unit tests cover:
+
+- Username validation and reserved names.
+- Frontend/backend validation consistency.
+- Password validation.
+- Recovery-code format and hashing.
+- Literal search escaping.
+- Serial ID generation.
+
+The MongoDB integration tests cover:
+
+- Username authentication and availability.
+- Concurrent registration.
+- Single-use password recovery.
+- Session invalidation.
+- Recovery-code rotation.
+- User data isolation.
+- Todo operations and dashboard statistics.
+
+The integration suite uses a temporary database and drops it after completion. Always use a disposable test database.
+
+Build the frontend:
+
+```bash
+npm run build
+```
+
+Also verify navigation, keyboard accessibility, responsive layouts and browser console errors manually.
+
+See [VERIFICATION.md](VERIFICATION.md) for details about what was and was not executed in the build environment.
+
+## 📦 Production Build & Deployment
+
+Install dependencies and build the frontend:
+
+```bash
 npm install
 npm run build
+```
+
+Start the backend in production mode:
+
+```bash
 NODE_ENV=production npm start
 ```
 
-Serve `frontend/dist` over HTTPS using a web server, proxy `/api` to Express, and fall back to `index.html` for React Router routes. Express does not serve the frontend build itself. Configure trusted proxy hops accurately, MongoDB backups, environment secrets, request logging that excludes passwords and recovery codes, security monitoring, dependency updates and shared rate limiting. Perform an independent security review before production.
+### Deployment requirements
 
-## Testing
+- Serve `frontend/dist` over HTTPS.
+- Configure your web server or reverse proxy to forward `/api` requests to Express.
+- Configure React Router fallback to `index.html`.
+- Set `NODE_ENV=production`.
+- Set `CLIENT_ORIGIN` to the exact HTTPS frontend origin.
+- Configure trusted proxy hops accurately.
+- Use a dedicated MongoDB database with least-privilege credentials.
+- Maintain regular MongoDB backups.
+- Keep environment secrets private.
+- Exclude passwords and recovery codes from request logs.
+- Configure shared rate limiting and additional abuse protection for public deployments.
+- Keep dependencies updated and monitor security issues.
 
-```sh
-npm test
-TEST_MONGODB_URI=mongodb://127.0.0.1:27017 npm test
-npm run build
-```
+Express does not serve the frontend build automatically. A web server or reverse proxy is required to serve the frontend.
 
-The unit tests cover username rules, reserved names, frontend/backend validation parity, password validation, recovery-code format and hashing, literal search escaping, and serial IDs. The MongoDB integration suite uses a temporary database and tests username authentication, username availability and concurrent registration, single-use reset, session invalidation, recovery code rotation, access isolation, todo operations and stats. It is skipped without `TEST_MONGODB_URI`. The test database is dropped after the suite; use a disposable MongoDB instance. Also test navigation, keyboard access, console errors and responsive layouts in a browser.
+## ⚙️ Environment Variables
 
-See `VERIFICATION.md` for what was and was not run in the build environment.
+### Backend
 
-## Project structure
+| Variable | Description | Default |
+|---|---|---|
+| `NODE_ENV` | Application environment | `development` |
+| `PORT` | Express API port | `5000` |
+| `MONGODB_URI` | MongoDB connection string | Required |
+| `JWT_SECRET` | JWT signing secret (minimum 32 characters) | Required |
+| `CLIENT_ORIGIN` | Exact frontend origin for CORS and origin validation | Required |
+| `TRUST_PROXY` | Number of trusted proxy hops | `0` |
+
+In production, authentication cookies use the Secure attribute and `CLIENT_ORIGIN` must use HTTPS.
+
+Set `TRUST_PROXY=1` only when exactly one trusted proxy is in front of the application.
+
+### Frontend
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Optional API origin. Leave empty to use the development proxy or same-origin production setup. |
+
+When using a separate API origin, configure `CLIENT_ORIGIN` to match the frontend origin exactly. Ensure both origins are same-site so `SameSite=Lax` cookies can be sent.
+
+## 🛡️ Security Design
+
+Security measures implemented in this project include:
+
+- Password hashing with bcrypt.
+- A 72-byte bcrypt password input limit.
+- HTTP-only, SameSite=Lax authentication cookies.
+- Server-side sessions with revocation support.
+- Per-user session versioning to invalidate existing sessions after password changes and recovery.
+- SHA-256 hashing of recovery codes instead of storing plaintext codes.
+- Cryptographically random recovery-code generation.
+- MongoDB unique indexes for usernames and serial IDs.
+- User-scoped Todo operations.
+- Origin validation for state-changing API requests.
+- Rate limiting for recovery-related requests.
+
+### Security considerations
+
+This implementation has not been independently audited.
+
+The current username availability and recovery username-check workflows can reveal whether an account exists. This should be reconsidered before public deployment.
+
+The supplied rate limiter operates in memory and is limited to a single process. Multi-instance deployments should use a shared rate-limit store and additional protection such as a Web Application Firewall (WAF).
+
+Six-character passwords are supported as requested but are not a strong security policy. Encourage users to choose longer, unique passwords.
+
+## 📁 Project Structure
 
 ```text
 todo/
-  backend/
-    src/{config,controllers,middleware,models,routes,services,utils,validators,scripts}/
-    src/{app.js,server.js}
-    test/
-    .env.example
-    package.json
-  frontend/
-    src/{app,components,features,pages,services}/
-    src/{App.jsx,main.jsx,index.css}
-    .env.example
-    index.html
-    {package.json,tailwind.config.js,postcss.config.js,vite.config.js}
-  .gitignore
-  package.json
-  README.md
-  VERIFICATION.md
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── validators/
+│   │   ├── scripts/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── test/
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── vite.config.js
+│
+├── .gitignore
+├── package.json
+├── README.md
+└── VERIFICATION.md
 ```
 
-## Security design
+## 📌 Important Notes
 
-Passwords are bcrypt-hashed with a 72-byte limit. A six-character minimum is supported as requested but is not a strong security policy. JWTs are stored in HTTP-only, SameSite=Lax cookies backed by revocable server-side sessions. A per-user session version invalidates old sessions atomically with password changes and recovery, including concurrent sessions created from old credentials. Todo operations are scoped to the authenticated user. Global serial IDs use an atomic MongoDB counter and unique index. Deletions and failed writes can leave gaps. State-changing API requests require the configured Origin. This implementation is not independently audited.
+- Dependencies and built assets are not included in the project archive.
+- A lockfile could not be generated in the original build environment.
+- Run `npm install` on a network-enabled machine, review and commit the generated `package-lock.json`, then use `npm ci` for reproducible future installations.
+- Failed writes and deletions can leave gaps in global serial IDs.
+- Back up your database before running data-changing scripts.
+- Review the security configuration before deploying to production.
+
+---
+
+**Todo** — A focused workspace for organizing tasks and managing your account securely.
