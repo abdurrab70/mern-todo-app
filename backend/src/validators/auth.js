@@ -8,7 +8,7 @@ const registrationUsername = () => body('username').custom(validNewUsername).bai
 export const availabilityValidation = [query('username').custom(validNewUsername).bail().trim().toLowerCase()];
 const current = () => body('currentPassword').isString().bail().isLength({ min: 1, max: 72 }).bail().custom(s => Buffer.byteLength(s, 'utf8') <= 72).withMessage('Enter your current password.');
 export const registerValidation = [registrationUsername(), password('password'), body('confirmPassword').custom((v,{req}) => v === req.body.password).withMessage('Passwords do not match.')];
-const loginError = 'Invalid credentials. Please check your username or password.';
+const loginError = 'Invalid credentials. Please try again.';
 export const loginValidation = [body('username').isString().withMessage(loginError).bail().trim().isLength({ min: 1, max: 32 }).withMessage(loginError).bail().toLowerCase(), body('password').isString().withMessage(loginError).bail().isLength({ min: 1, max: 72 }).withMessage(loginError).bail().custom(s => Buffer.byteLength(s, 'utf8') <= 72).withMessage(loginError), body('remember').optional().isBoolean()];
 export const forgotValidation = [username()];
 export const resetValidation = [username(),body('recoveryCode').custom(validRecoveryCode).withMessage('Enter a valid recovery code.'),password('newPassword'),body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];

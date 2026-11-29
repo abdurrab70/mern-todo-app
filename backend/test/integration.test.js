@@ -146,7 +146,7 @@ test(
     assert.equal(invalid.status, 401);
     assert.equal(
       invalid.data.message,
-      "Invalid credentials. Please check your username or password.",
+      "Invalid credentials. Please try again.",
     );
     assert.equal(invalid.data.message, missing.data.message);
     const login = await request("/api/auth/login", {

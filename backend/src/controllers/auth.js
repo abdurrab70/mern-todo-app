@@ -38,7 +38,7 @@ export const login = asyncHandler(async (req, res) => {
   if (!user || !valid)
     throw new HttpError(
       401,
-      "Invalid credentials. Please check your username or password.",
+      "Invalid credentials. Please try again.",
     );
   await createSession(user, res, req.body.remember === true);
   res.json({ user: publicUser(user) });
