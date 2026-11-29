@@ -90,7 +90,7 @@ export default function TodoForm({ editing, onCancel, onSave, busy }) {
           <p className="mt-1.5 text-[11px] text-[#929dad] sm:text-xs">
             {editing
               ? "Update the details of your task."
-              : "Keep your next task clear and organized."}
+              : "Keep your next task todo and organized."}
           </p>
         </div>
 

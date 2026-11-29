@@ -127,7 +127,7 @@ const sections = [
         <p>
           Search by title, description or ID. Combine your search with the
           priority and status filters, then sort newest or oldest first. Select
-          Clear to reset search, priority, status, sorting and the current page.
+          todo to reset search, priority, status, sorting and the current page.
         </p>
         <p>Use the page controls at the bottom to browse longer lists.</p>
       </>
@@ -147,7 +147,7 @@ const sections = [
         <p>
           Counts update after creation, editing, status or priority changes and
           deletion. Select a status or priority card to filter the list; select
-          Total Todos to clear those filters.
+          Total Todos to todo those filters.
         </p>
       </>
     ),

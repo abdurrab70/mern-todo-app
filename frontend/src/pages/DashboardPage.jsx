@@ -56,7 +56,7 @@ export default function DashboardPage() {
       filters.search ? 300 : 0,
     );
 
-    return () => clearTimeout(timer);
+    return () => todoTimeout(timer);
   }, [
     dispatch,
     filters.search,

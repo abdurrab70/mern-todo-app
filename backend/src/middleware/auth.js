@@ -5,7 +5,7 @@ import { env } from "../config/env.js";
 import { HttpError, asyncHandler } from "../utils/errors.js";
 export const requireAuth = asyncHandler(async (req, res, next) => {
   console.log("Auth Debug:", {
-    cookieReceived: Boolean(req.cookies?.clearlist_session),
+    cookieReceived: Boolean(req.cookies?.todo_session),
     origin: req.headers.origin,
     cookieHeader: Boolean(req.headers.cookie),
   });
@@ -13,7 +13,7 @@ export const requireAuth = asyncHandler(async (req, res, next) => {
   let payload;
 
   try {
-    payload = jwt.verify(req.cookies?.clearlist_session, env.secret, {
+    payload = jwt.verify(req.cookies?.todo_session, env.secret, {
       algorithms: ["HS256"],
     });
   } catch {

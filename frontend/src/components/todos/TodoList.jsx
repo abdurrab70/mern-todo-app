@@ -11,7 +11,7 @@ import {
 
 import {
   setFilters,
-  clearFilters,
+  todoFilters,
   fetchTodos,
 } from "../../features/todos/todoSlice";
 
@@ -77,7 +77,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             {filters.search && (
               <button
                 type="button"
-                aria-label="Clear search"
+                aria-label="todo search"
                 onClick={() => dispatch(setFilters({ search: "" }))}
                 className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-white/[.06] hover:text-[#e1e6ef]"
               >
@@ -123,11 +123,11 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           <button
             type="button"
             disabled={!hasFilters && filters.sort === "newest"}
-            onClick={() => dispatch(clearFilters())}
+            onClick={() => dispatch(todoFilters())}
             className={`${secondaryClass} col-span-2 w-full !min-h-10 !py-2 text-xs sm:col-span-2 sm:text-sm lg:col-span-1 lg:w-auto`}
           >
             <RotateCcw size={14} />
-            Clear
+            todo
           </button>
         </div>
       </div>
@@ -182,7 +182,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           </div>
 
           <h3 className="mt-3 text-sm font-semibold text-[#d8dee9]">
-            {hasFilters ? "No matching todos" : "A clear slate"}
+            {hasFilters ? "No matching todos" : "A todo slate"}
           </h3>
 
           <p className="mt-1.5 text-xs text-[#a0a9b8] sm:text-sm">
@@ -194,10 +194,10 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           {hasFilters && (
             <button
               type="button"
-              onClick={() => dispatch(clearFilters())}
+              onClick={() => dispatch(todoFilters())}
               className="mt-3 text-sm font-semibold text-violet-300 transition-colors hover:text-violet-200"
             >
-              Clear
+              todo
             </button>
           )}
         </div>

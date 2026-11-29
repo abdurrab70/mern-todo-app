@@ -33,14 +33,14 @@ export async function createSession(user, res, remember = false) {
   );
 
   res.cookie(
-    "clearlist_session",
+    "todo_session",
     token,
     remember ? { ...options, maxAge: duration } : options,
   );
 }
 
-export function clearSessionCookie(res) {
-  res.clearCookie("clearlist_session", options);
+export function todoSessionCookie(res) {
+  res.todoCookie("todo_session", options);
 }
 
 export const publicUser = (user) => ({

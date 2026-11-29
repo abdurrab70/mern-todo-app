@@ -84,7 +84,7 @@ export default function Header() {
         {/* Brand */}
         <Link
           to="/"
-          aria-label="ClearList home"
+          aria-label="todo home"
           className="group order-1 mr-1 flex shrink-0 items-center gap-2 sm:mr-2"
         >
           <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 group-hover:from-violet-400 group-hover:to-violet-600 motion-reduce:transition-none">
@@ -92,7 +92,7 @@ export default function Header() {
           </span>
 
           <span className="text-[17px] font-bold tracking-tight text-[#e1e6ef] sm:text-xl">
-            To<span className="text-violet-300">Do</span>
+            To<span className="text-violet-300"> Do</span>
           </span>
         </Link>
 

@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import {
   login,
   register,
-  clearAuthError,
+  todoAuthError,
   finishRegistration,
 } from "../features/auth/authSlice";
 
@@ -46,9 +46,9 @@ export default function AuthPage({ mode }) {
   const key = normalizeUsername(username);
   const invalid = username ? usernameError(username) : null;
 
-  // Clear previous errors
+  // todo previous errors
   useEffect(() => {
-    dispatch(clearAuthError());
+    dispatch(todoAuthError());
     setLocalError("");
   }, [mode, dispatch]);
 
@@ -95,7 +95,7 @@ export default function AuthPage({ mode }) {
     }, 350);
 
     return () => {
-      clearTimeout(timer);
+      todoTimeout(timer);
       controller.abort();
     };
   }, [mode, key, username]);

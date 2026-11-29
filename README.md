@@ -29,14 +29,14 @@ A lockfile could not be generated in the original build environment. Run `npm in
 
 ### Backend (`backend/.env`)
 
-| Variable | Purpose |
-| --- | --- |
-| `NODE_ENV` | `development` or `production`. In production cookies are Secure and `CLIENT_ORIGIN` must be HTTPS. |
-| `PORT` | API port, default 5000. |
-| `MONGODB_URI` | MongoDB connection string. Use a dedicated database and least-privilege credentials. |
-| `JWT_SECRET` | A unique random signing secret, at least 32 characters. Never commit it. Rotating it invalidates signed sessions. |
+| Variable        | Purpose                                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`      | `development` or `production`. In production cookies are Secure and `CLIENT_ORIGIN` must be HTTPS.                   |
+| `PORT`          | API port, default 5000.                                                                                              |
+| `MONGODB_URI`   | MongoDB connection string. Use a dedicated database and least-privilege credentials.                                 |
+| `JWT_SECRET`    | A unique random signing secret, at least 32 characters. Never commit it. Rotating it invalidates signed sessions.    |
 | `CLIENT_ORIGIN` | Exact frontend origin, without a path or trailing slash. Used for CORS and state-changing request origin validation. |
-| `TRUST_PROXY` | Number of trusted proxy hops, default `0`. Set to `1` only with exactly one trusted proxy in front. |
+| `TRUST_PROXY`   | Number of trusted proxy hops, default `0`. Set to `1` only with exactly one trusted proxy in front.                  |
 
 ### Frontend (`frontend/.env`)
 
@@ -57,7 +57,7 @@ Registration, password recovery and password changes accept passwords of at leas
 
 The database stores a SHA-256 hash of the random code, never the plaintext. Recovery requests are rate-limited. For the requested username-check workflow, the first step says when an account does not exist; this exposes username existence and should be reconsidered for a public deployment. The supplied limiter is in memory and works per process. Use a shared rate-limit store and a WAF before deploying multiple API instances.
 
-## Migrating an earlier Clearlist database
+## Migrating an earlier todo database
 
 The prior version used a different user schema. Back up MongoDB and stop all app instances before migrating. After configuring `backend/.env`, run:
 
@@ -92,7 +92,7 @@ See `VERIFICATION.md` for what was and was not run in the build environment.
 ## Project structure
 
 ```text
-clearlist/
+todo/
   backend/
     src/{config,controllers,middleware,models,routes,services,utils,validators,scripts}/
     src/{app.js,server.js}

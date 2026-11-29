@@ -1,5 +1,5 @@
 {
-  "name": "@clearlist/backend",
+  "name": "@todo/backend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
