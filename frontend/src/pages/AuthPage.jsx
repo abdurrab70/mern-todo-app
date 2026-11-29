@@ -299,12 +299,17 @@ export default function AuthPage({ mode }) {
                 {/* Remember Me */}
                 {mode === "login" && (
                   <div className="flex items-center justify-between gap-3 text-sm">
-                    <label className="flex items-center gap-2 text-[#8b949e]">
+                    <label
+                      htmlFor="remember"
+                      className="flex cursor-pointer select-none items-center gap-2 text-[#a0a9b8]"
+                    >
                       <input
+                        id="remember"
+                        name="remember"
                         type="checkbox"
                         checked={remember}
                         onChange={(e) => setRemember(e.target.checked)}
-                        className="h-4 w-4 cursor-pointer rounded border-[#30363d] accent-violet-500"
+                        className="h-4 w-4 shrink-0 cursor-pointer rounded border-[#424958] accent-violet-500"
                       />
                       Remember me
                     </label>
