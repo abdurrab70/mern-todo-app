@@ -116,6 +116,55 @@ function AppRoutes() {
   );
 }
 
+function AppLayout() {
+  const user = useSelector((s) => s.auth.user);
+  const initialized = useSelector((s) => s.auth.initialized);
+
+  return (
+    <div className="min-h-screen bg-[#22262e] text-[#d8dee9] antialiased">
+      {/* Main page content */}
+      <main className={user && initialized ? "pb-16" : ""}>
+        <AppRoutes />
+      </main>
+
+      {/* Fixed footer - authenticated users only */}
+      {initialized && user && (
+        <footer className="fixed bottom-0 left-0 z-40 w-full border-t border-white/[0.06] bg-[#1F232B] px-4 py-4">
+          <Footer />
+        </footer>
+      )}
+
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3500,
+          style: {
+            background: "#323845",
+            color: "#d8dee9",
+            border: "1px solid rgba(216,222,233,.12)",
+            borderRadius: "12px",
+            padding: "12px 16px",
+            fontSize: "13px",
+            boxShadow: "0 12px 32px rgba(0,0,0,.18)",
+          },
+          success: {
+            iconTheme: {
+              primary: "#7ccba2",
+              secondary: "#323845",
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: "#f08b91",
+              secondary: "#323845",
+            },
+          },
+        }}
+      />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -125,45 +174,7 @@ export default function App() {
           v7_relativeSplatPath: true,
         }}
       >
-        <div className="min-h-screen bg-[#22262e] text-[#d8dee9] antialiased">
-          {/* Scrollable page content */}
-          <main className="pb-20">
-            <AppRoutes />
-          </main>
-
-          {/* Fixed footer */}
-          <div className="fixed bottom-0 left-0 z-40 w-full">
-            <Footer className="w-full border-t border-white/[0.06] bg-[#1F232B] px-4 py-4" />
-          </div>
-
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              duration: 3500,
-              style: {
-                background: "#323845",
-                color: "#d8dee9",
-                border: "1px solid rgba(216,222,233,.12)",
-                borderRadius: "12px",
-                padding: "12px 16px",
-                fontSize: "13px",
-                boxShadow: "0 12px 32px rgba(0,0,0,.18)",
-              },
-              success: {
-                iconTheme: {
-                  primary: "#7ccba2",
-                  secondary: "#323845",
-                },
-              },
-              error: {
-                iconTheme: {
-                  primary: "#f08b91",
-                  secondary: "#323845",
-                },
-              },
-            }}
-          />
-        </div>
+        <AppLayout />
       </BrowserRouter>
     </ErrorBoundary>
   );
