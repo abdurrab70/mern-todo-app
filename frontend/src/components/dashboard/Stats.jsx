@@ -13,14 +13,14 @@ const cards = [
 ];
 
 const cardAccent = {
-  "Total Todos": "text-[#c4b5fd]",
-  Pending: "text-[#e5b567]",
-  "In Progress": "text-[#91b8ed]",
-  Done: "text-[#7ccba2]",
-  Low: "text-[#a0a9b8]",
-  Medium: "text-[#91b8ed]",
-  High: "text-[#e5b567]",
-  Urgent: "text-[#ef9a9e]",
+  "Total Todos": "text-[#D0DADD]",
+  Pending: "text-[#AEBBC0]",
+  "In Progress": "text-[#B9C9CD]",
+  Done: "text-[#D0DADD]",
+  Low: "text-[#AEBBC0]",
+  Medium: "text-[#B9C9CD]",
+  High: "text-[#C4D0D3]",
+  Urgent: "text-[#D0DADD]",
 };
 
 export default function Stats() {
@@ -55,9 +55,9 @@ export default function Stats() {
               aria-pressed={
                 type === "total" ? !filters.priority && !filters.status : active
               }
-              className={`flex min-h-[62px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-0.5 py-2 text-center transition-colors duration-150 hover:border-violet-400/30 hover:bg-[#323845] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 motion-reduce:transition-none sm:min-h-[76px] sm:gap-1 sm:px-2 ${
+              className={`flex min-h-[62px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-0.5 py-2 text-center transition-colors duration-150 hover:border-[#B9C9CD]/30 hover:bg-[#323845] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9C9CD] motion-reduce:transition-none sm:min-h-[76px] sm:gap-1 sm:px-2 ${
                 active
-                  ? "border-violet-400/40 bg-violet-400/[.09]"
+                  ? "border-[#B9C9CD]/40 bg-[#B9C9CD]/[.09]"
                   : "border-white/[.07] bg-[#292e38]"
               }`}
             >

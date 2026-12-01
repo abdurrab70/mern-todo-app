@@ -11,7 +11,7 @@ export const list = asyncHandler(async (req,res) => {
  if (![search,priority,status,sort].every(x => typeof x === 'string') || search.length > 200 || (priority && !priorities.includes(priority)) || (status && !statuses.includes(status)) || !['newest','oldest'].includes(sort)) throw new HttpError(400,'Invalid filter.');
  const page = Math.max(1, Number.parseInt(req.query.page,10) || 1), limit = Math.min(50,Math.max(1,Number.parseInt(req.query.limit,10) || 10));
  if (page > 100000) throw new HttpError(400,'Page out of range.');
- const filter = { userId: req.user._id };
+ const filter = { userId: req.user._id, isDeleted: { $ne: true } };
  if (priority) filter.priority = priority; if (status) filter.status = status;
  if (search.trim()) { const text = escapeRegex(search.trim()); filter.$or = [{ title: { $regex: text, $options: 'i' } }, { description: { $regex: text, $options: 'i' } }, { serialId: { $regex: text, $options: 'i' } }]; }
  const direction = sort === 'oldest' ? 1 : -1;
@@ -23,15 +23,15 @@ export const create = asyncHandler(async (req,res) => {
  const todo = await Todo.create({ userId: req.user._id,serialId: serialFromNumber(counter.sequence),title: req.body.title,description: req.body.description || '',priority: req.body.priority || 'Medium',status: req.body.status || 'Pending' });
  res.status(201).json({ todo });
 });
-export const get = asyncHandler(async (req,res) => res.json({ todo: fail404(await Todo.findOne(owned(req))) }));
+export const get = asyncHandler(async (req,res) => res.json({ todo: fail404(await Todo.findOne({ ...owned(req), isDeleted: { $ne: true } })) }));
 export const update = asyncHandler(async (req,res) => {
  const changes = Object.fromEntries(['title','description','priority','status'].filter(k => req.body[k] !== undefined).map(k => [k,req.body[k]]));
  if (!Object.keys(changes).length) throw new HttpError(400,'No valid changes provided.');
- const todo = fail404(await Todo.findOneAndUpdate(owned(req),{ $set: changes },{ new: true,runValidators: true })); res.json({ todo });
+ const todo = fail404(await Todo.findOneAndUpdate({ ...owned(req), isDeleted: { $ne: true } },{ $set: changes },{ new: true,runValidators: true })); res.json({ todo });
 });
-export const remove = asyncHandler(async (req,res) => { fail404(await Todo.findOneAndDelete(owned(req))); res.status(204).end(); });
+export const remove = asyncHandler(async (req,res) => { fail404(await Todo.findOneAndUpdate({ ...owned(req), isDeleted: { $ne: true } }, { $set: { isDeleted: true, deletedAt: new Date() } })); res.status(204).end(); });
 export const stats = asyncHandler(async (req,res) => {
- const rows = await Todo.aggregate([{ $match: { userId: req.user._id } },{ $group: { _id: { status: '$status', priority: '$priority' }, count: { $sum: 1 } } }]);
+ const rows = await Todo.aggregate([{ $match: { userId: req.user._id, isDeleted: { $ne: true } } },{ $group: { _id: { status: '$status', priority: '$priority' }, count: { $sum: 1 } } }]);
  const result = { total: 0, status: { Pending: 0,'In Progress': 0,Done: 0 }, priority: { Low: 0,Medium: 0,High: 0,Urgent: 0 } };
  for (const row of rows) { result.total += row.count; result.status[row._id.status] += row.count; result.priority[row._id.priority] += row.count; }
  res.json(result);

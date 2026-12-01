@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { body } from 'express-validator';
+import { requireAuth } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import * as c from '../controllers/reports.js';
+const router = Router();
+router.use(requireAuth);
+router.post('/', [body('category').isIn(['Bug Report','Account Issue','Todo Issue','Feature Request','Other']), body('subject').isString().trim().isLength({min:3,max:120}), body('message').isString().trim().isLength({min:10,max:5000})], validate, c.create);
+router.get('/mine', c.mine);
+export default router;

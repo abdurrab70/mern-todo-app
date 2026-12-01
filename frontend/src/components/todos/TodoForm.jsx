@@ -96,7 +96,7 @@ export default function TodoForm({
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-[#A5DDE8]">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#B9C9CD]/[.07] text-[#B9C9CD]">
                 {editing ? <Check size={16} /> : <Plus size={17} />}
               </span>
 
@@ -216,7 +216,7 @@ export default function TodoForm({
             type="submit"
             disabled={busy}
             aria-label={editing ? "Update todo" : "Create todo"}
-            className={`${buttonClass} !h-10 !min-h-10 w-full !border-0 !bg-[#A5DDE8] !text-[#20323A] !shadow-none transition-colors hover:!bg-[#B9E9F0] disabled:!cursor-not-allowed disabled:!bg-[#A5DDE8]/50`}
+            className={`${buttonClass} !h-10 !min-h-10 w-full !border-0 !bg-[#B9C9CD] !text-[#263238] !shadow-none transition-colors hover:!bg-[#D0DADD] disabled:!cursor-not-allowed disabled:!bg-[#B9C9CD]/50`}
           >
             {busy ? (
               <Spinner />

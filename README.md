@@ -7,13 +7,17 @@ A modern, responsive, dark-only Todo application built with the **MERN stack**. 
 - **Secure Authentication** — Username and password-based registration and sign-in.
 - **Account Recovery** — Reset forgotten passwords using a private recovery code.
 - **Recovery Code Rotation** — Generate a replacement recovery code from account settings.
-- **Session Management** — HTTP-only authentication cookies and server-side session revocation.
+- **Session Management** — HTTP-only cookies, server-side session revocation and a maximum of three signed-in devices per account.
 - **Todo Management** — Create, view, edit, search, filter, sort and delete todos.
 - **Priority Management** — Organize tasks by Low, Medium, High and Urgent priority.
 - **Status Tracking** — Track Pending, In Progress and Done tasks.
 - **Dashboard Statistics** — View task counts and filter todos using statistics.
 - **Responsive Interface** — Compact, dark-only interface for desktop, tablet and mobile.
 - **User Data Isolation** — Each user can access only their own todos.
+- **Support Reports** — Submit bug reports and follow Admin replies from Account Settings.
+- **Deleted Todo Recovery View** — User-deleted tasks are hidden from the user but remain available to Admin until permanently deleted.
+- **Account Deletion** — Users can permanently delete their account; Admin can permanently delete regular user accounts.
+- **Admin Dashboard** — Manage users, todos, deleted todos and support reports.
 
 ## 🛠️ Tech Stack
 
@@ -377,3 +381,16 @@ todo/
 ---
 
 **Todo** — A focused workspace for organizing tasks and managing your account securely.
+## Password recovery by recovery phone
+
+- Users can add or update a recovery phone number from **Account & security**. Saving it requires the current password.
+- The server stores a keyed HMAC hash of the normalized number and a masked display value; it does not store the full phone number.
+- Bangladesh local mobile format (`01XXXXXXXXX`) and international format (`+8801XXXXXXXXX`) normalize to the same value.
+- Forgot Password asks for the username, displays the masked number, checks the full number, and then allows a new password plus confirmation.
+- Phone verification issues a short-lived (10-minute), single-use reset token. A successful reset invalidates all existing sessions.
+- Recovery endpoints are limited to **2 requests per 5 minutes per IP, per recovery step**. The limit is enforced on the server.
+- This no-OTP method checks knowledge of a phone number; it does not prove that the person owns or controls that number. Use OTP or an independent verification channel if stronger account recovery is required.
+
+For local setup, copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in your own environment values. Never commit or share real `.env` files.
+
+The current rate limiter uses the built-in in-memory store. It is appropriate for a single backend instance; if the API is scaled to multiple instances, configure a shared rate-limit store (for example Redis) so the 5-minute / 2-attempt limit is consistent across instances.

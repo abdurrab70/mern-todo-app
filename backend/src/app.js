@@ -7,6 +7,9 @@ import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import auth from "./routes/auth.js";
 import todos from "./routes/todos.js";
+import admin from "./routes/admin.js";
+import reports from "./routes/reports.js";
+import developerInfo from "./routes/developerInfo.js";
 import { requireAuth } from "./middleware/auth.js";
 import { stats } from "./controllers/todos.js";
 import { errorHandler } from "./middleware/error.js";
@@ -94,6 +97,9 @@ app.get("/api/health", (_req, res) => {
 // API routes
 app.use("/api/auth", auth);
 app.use("/api/todos", todos);
+app.use("/api/admin", admin);
+app.use("/api/reports", reports);
+app.use("/api/developer-info", developerInfo);
 
 app.get("/api/dashboard/stats", requireAuth, stats);
 

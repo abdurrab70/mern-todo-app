@@ -17,6 +17,8 @@ import GuidePage from "./pages/GuidePage";
 import DashboardPage from "./pages/DashboardPage";
 import AccountPage from "./pages/AccountPage";
 import OverviewPage from "./pages/OverviewPage";
+import AdminPage from "./pages/AdminPage";
+import DeveloperInfoPage from "./pages/DeveloperInfoPage";
 
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import { Spinner } from "./components/common/Controls";
@@ -42,7 +44,7 @@ function AppRoutes() {
 
   if (!initialized) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#22262e] text-violet-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#22262e] text-[#B9C9CD]">
         <Spinner />
       </div>
     );
@@ -77,6 +79,24 @@ function AppRoutes() {
         element={
           <Protected>
             <DashboardPage />
+          </Protected>
+        }
+      />
+
+      <Route
+        path="/admin"
+        element={
+          <Protected>
+            <AdminPage />
+          </Protected>
+        }
+      />
+
+      <Route
+        path="/about-developer"
+        element={
+          <Protected>
+            <DeveloperInfoPage />
           </Protected>
         }
       />

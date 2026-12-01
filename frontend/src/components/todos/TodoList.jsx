@@ -35,7 +35,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
   const filterClass = `${inputClass} !h-10 min-w-0 !border-0 !bg-[#323845] !px-3 !text-xs !text-[#D8DEE9] !shadow-none !outline-none focus:!border-0 focus:!ring-0 focus:!outline-none focus:!bg-[#38414F] sm:!text-sm`;
 
   const actionClass =
-    "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-cyan-400/10 px-3 py-2 text-xs font-medium text-cyan-300 transition-colors hover:bg-cyan-400/15 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm";
+    "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#B9C9CD]/[.07] px-3 py-2 text-xs font-medium text-[#B9C9CD] transition-colors hover:bg-[#B9C9CD]/[.11] hover:text-[#D0DADD] disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm";
 
   return (
     <section
@@ -46,7 +46,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
       <div className="px-3 py-3.5 sm:px-5 sm:py-5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-400/[.08] text-cyan-300 sm:h-9 sm:w-9">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#B9C9CD]/[.07] text-[#B9C9CD] sm:h-9 sm:w-9">
               <ListTodo size={18} strokeWidth={1.8} />
             </div>
 
@@ -92,7 +92,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
                 type="button"
                 aria-label="Clear search"
                 onClick={() => dispatch(setFilters({ search: "" }))}
-                className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-[#929dad] transition-colors hover:bg-cyan-400/10 hover:text-cyan-300"
+                className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-[#929dad] transition-colors hover:bg-[#B9C9CD]/[.07] hover:text-[#B9C9CD]"
               >
                 <X size={15} />
               </button>
@@ -195,7 +195,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
         ))
       ) : (
         <div className="border-t border-white/[.06] px-4 py-8 text-center sm:px-6 sm:py-10">
-          <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-cyan-400/[.08] text-cyan-300">
+          <div className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-[#B9C9CD]/[.07] text-[#B9C9CD]">
             <ListTodo size={21} />
           </div>
 
@@ -213,7 +213,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
             <button
               type="button"
               onClick={() => dispatch(todoFilters())}
-              className="mt-3 text-sm font-semibold text-cyan-100 transition-colors hover:text-cyan-200"
+              className="mt-3 text-sm font-semibold text-[#D0DADD] transition-colors hover:text-[#D0DADD]"
             >
               Clear filters
             </button>

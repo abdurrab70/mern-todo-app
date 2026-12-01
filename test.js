@@ -1,1 +1,1 @@
-console.log("connent frontend and backend successfully");
+console.log("connected frontend and backend successfully");

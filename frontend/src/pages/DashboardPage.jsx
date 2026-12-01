@@ -271,10 +271,10 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <p className="text-[10px] font-medium text-[#929dad] sm:text-xs">
+          <p className="text-[10px] font-medium text-[#b3c0d3] sm:text-xs">
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
-              month: "short",
+              month: "long",
               day: "numeric",
             })}
           </p>
@@ -285,7 +285,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={openMobileCreate}
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#A5DDE8] px-3 text-xs font-semibold text-[#20323A] transition-colors hover:bg-[#B9E9F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A5DDE8]"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#B9C9CD] px-3 text-xs font-semibold text-[#263238] transition-colors hover:bg-[#D0DADD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9C9CD]"
           >
             <Plus size={16} />
             Create todo
@@ -293,9 +293,9 @@ export default function DashboardPage() {
 
           <Link
             to="/overview"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#323845] px-3 text-xs font-semibold text-[#D8DEE9] transition-colors hover:bg-[#3A4351] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#323845] px-3 text-xs font-semibold text-[#D8DEE9] transition-colors hover:bg-[#3A4351] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9C9CD]"
           >
-            <ChartNoAxesColumnIncreasing size={16} className="text-[#A5DDE8]" />
+            <ChartNoAxesColumnIncreasing size={16} className="text-[#B9C9CD]" />
             Task overview
           </Link>
         </div>

@@ -13,3 +13,22 @@ export const passwordIsStrong = (s) =>
   typeof s === "string" &&
   Array.from(s).length >= 6 &&
   Buffer.byteLength(s, "utf8") <= 72;
+
+// Recovery phone numbers are stored as keyed hashes, never as plain text.
+export const normalizePhone = (value) => {
+  if (typeof value !== "string") return "";
+  const digits = value.replace(/[^0-9]/g, "");
+  // Treat Bangladesh local mobile format (01XXXXXXXXX) and +880 format as equal.
+  if (/^01[0-9]{9}$/.test(digits)) return `880${digits.slice(1)}`;
+  return digits;
+};
+export const hashRecoveryPhone = (value) => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) throw new Error("JWT_SECRET is required to hash recovery phone numbers.");
+  return crypto.createHmac("sha256", secret).update(normalizePhone(value), "utf8").digest("hex");
+};
+export const maskRecoveryPhone = (value) => {
+  const digits = normalizePhone(value);
+  if (digits.length < 7) return "••••";
+  return `+${digits.slice(0, 3)} ${digits.slice(3, 5)}••••${digits.slice(-2)}`;
+};

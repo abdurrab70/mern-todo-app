@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { api, errorMessage } from "../../services/api";
+import { api, errorMessage, getDeviceId } from "../../services/api";
 const call = (name, fn) =>
   createAsyncThunk(`auth/${name}`, async (arg, { rejectWithValue }) => {
     try {
@@ -9,9 +9,16 @@ const call = (name, fn) =>
     }
   });
 export const bootstrap = call("bootstrap", () => api.get("/auth/me"));
-export const login = call("login", (data) => api.post("/auth/login", data));
+export const login = createAsyncThunk("auth/login", async (data, { rejectWithValue }) => {
+  try { return (await api.post("/auth/login", { ...data, deviceId: getDeviceId() })).data; }
+  catch (error) {
+    const body = error?.response?.data;
+    if (body?.code === "DEVICE_LIMIT") return rejectWithValue({ code: body.code, message: body.message, deviceToken: body.deviceToken });
+    return rejectWithValue({ message: errorMessage(error) });
+  }
+});
 export const register = call("register", (data) =>
-  api.post("/auth/register", data),
+  api.post("/auth/register", { ...data, deviceId: getDeviceId() }),
 );
 export const logout = call("logout", () => api.post("/auth/logout"));
 export const changePassword = call("changePassword", (data) =>
@@ -22,6 +29,18 @@ export const forgotPassword = call("forgotPassword", (username) =>
 );
 export const resetPassword = call("resetPassword", (data) =>
   api.post("/auth/reset-password", data),
+);
+export const verifyRecoveryPhone = call("verifyRecoveryPhone", (data) =>
+  api.post("/auth/verify-recovery-phone", data),
+);
+export const resetPasswordWithPhone = call("resetPasswordWithPhone", (data) =>
+  api.post("/auth/reset-password-phone", data),
+);
+export const getRecoveryPhone = call("getRecoveryPhone", () =>
+  api.get("/auth/recovery-phone"),
+);
+export const saveRecoveryPhone = call("saveRecoveryPhone", (data) =>
+  api.put("/auth/recovery-phone", data),
 );
 export const generateRecoveryCode = call(
   "generateRecoveryCode",
@@ -60,7 +79,7 @@ const slice = createSlice({
     });
     builder.addCase(login.rejected, (s, a) => {
       s.loading = false;
-      s.error = a.payload || "Something went wrong.";
+      s.error = a.payload?.message || a.payload || "Something went wrong.";
     });
     // Registration response includes a one-time recovery code; do not retain it in Redux state.
     builder.addCase(register.pending, (s) => {

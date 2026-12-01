@@ -26,7 +26,7 @@ export default function RecoveryCodeDisplay({
 
   return (
     <div className="space-y-5">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-400/15 bg-violet-400/10 text-violet-300">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#B9C9CD]/15 bg-[#B9C9CD]/10 text-[#B9C9CD]">
         <KeyRound size={22} />
       </div>
 
@@ -41,8 +41,8 @@ export default function RecoveryCodeDisplay({
         </p>
       </div>
 
-      <div className="rounded-xl border border-violet-400/25 bg-violet-400/[.08] p-4">
-        <p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-300">
+      <div className="rounded-xl border border-[#B9C9CD]/25 bg-[#B9C9CD]/[.08] p-4">
+        <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#B9C9CD]">
           Your private recovery code
         </p>
 

@@ -1,108 +1,39 @@
 # Verification Report
 
-## Overview
+## Latest Account Settings / theme correction
 
-The Todo application has undergone development-stage testing, manual review and several rounds of functional and UI refinement.
+- Reorganized Account & Security into a left-side selectable settings menu.
+- Added selectable sections for Report a problem, Recovery code, Recovery phone number, Change password, Signed-in devices, and Delete account permanently.
+- Only the selected section is displayed in the content panel.
+- Kept the existing API calls, forms, and account actions unchanged.
+- Softened the cyan accent across frontend source from the brighter cyan to a lighter, desaturated blue-grey cyan; reduced selection highlight opacity and kept the Midnight Slate surfaces.
+- Frontend JavaScript/JSX syntax validation passed for all files under `frontend/src` using the installed TypeScript parser.
 
-The core application flows and responsive interface have been reviewed during development. The checks performed in the available build environment are documented below.
+## Build limitation
 
-This report distinguishes between completed checks, development-stage manual verification and tests that still require a fully configured environment.
+A full Vite production build was not completed in this environment because dependency installation timed out. Syntax validation does not prove a full browser or integration build.
 
-## Manual Development Checks
+## Required local verification before production
 
-The following application areas have been reviewed and refined during development:
-
-- User registration and username validation.
-- Username and password-based authentication.
-- Login and logout flows.
-- Password recovery using recovery codes.
-- Account settings and password changes.
-- Recovery code generation and replacement.
-- Todo creation, editing and deletion.
-- Todo priority and status management.
-- Search, filtering, sorting and pagination.
-- Dashboard statistics and filter interactions.
-- Navigation between application pages.
-- Responsive dashboard layouts for different screen sizes.
-- Form interactions, modal behavior and UI consistency.
-- Guide and account settings navigation.
-
-These checks represent development-stage review and manual testing. They do not replace automated integration tests or independent browser and security testing.
-
-## Automated and Build-Environment Checks
-
-The original build environment had Node.js but no internet access, npm or MongoDB.
-
-| Check | Result |
-|---|---|
-| Backend JavaScript syntax (`node --check`) | Passed |
-| Utility and validation tests | 8 passed |
-| MongoDB integration tests | Skipped |
-| Frontend parsing with esbuild | Passed |
-| React server-render smoke checks | Passed |
-| Simulated Todo filter reducer | Passed |
-| ZIP archive integrity | Passed |
-
-### Additional details
-
-- Frontend parsing was performed with third-party packages marked external and CSS ignored.
-- React server-render smoke checks covered dashboard, statistics, filters, creation form, navigation, login, registration, recovery, guide and account settings.
-- The filter reducer was tested using a simulated Redux Toolkit implementation.
-- The MongoDB integration suite was skipped because `TEST_MONGODB_URI` was unavailable.
-
-These checks do not establish a successful Vite production build or validate real browser behavior.
-
-## Remaining Verification
-
-The following checks require a properly configured local or network-enabled environment:
-
-- Dependency installation and lockfile generation.
-- Vite production build.
-- Backend API startup.
-- MongoDB integration tests.
-- Real browser interaction and navigation.
-- Mobile, tablet and desktop visual verification.
-- Keyboard accessibility and focus behavior.
-- Production cookie, CORS and proxy configuration.
-- Independent security review.
-
-## Final Verification Steps
-
-Before deployment, run the following commands from the project root.
-
-### 1. Install dependencies
+From the project root:
 
 ```bash
 npm install
-```
-
-Review and commit the generated `package-lock.json`.
-
-### 2. Run automated tests
-
-Configure a disposable MongoDB test database:
-
-```powershell
-$env:TEST_MONGODB_URI="mongodb://127.0.0.1:27017/todo_test"
 npm test
-```
-
-### 3. Build the application
-
-```bash
 npm run build
 ```
 
-### 4. Test the application in a browser
+Then test the settings navigation and each action on desktop and mobile. Also run the existing staging checks for session limits, reports, recovery, soft-deleted todos, and account deletion before production deployment. Back up the production database and use staging before deploying.
 
-Verify the main authentication, account recovery and Todo workflows at mobile, tablet and desktop screen sizes.
 
-## Conclusion
+## Developer identity card addition
 
-The application has received substantial development-stage refinement, and the available syntax, unit, rendering and simulated logic checks have passed.
+- Added a responsive Developer Information page linked directly below the Account Guide link in Account Settings.
+- Added a circular developer avatar with an initial fallback when no profile image is configured.
+- Added editable developer name, designation, portfolio URL, GitHub URL, contact email, and HTTPS profile image URL.
+- Added an Admin → Developer info editor with a live avatar preview; updates are persisted in MongoDB through admin-protected endpoints.
+- Added a public read-only API for the developer card. The update endpoint requires an authenticated Admin session.
+- Backend JavaScript syntax checks passed for all files under `backend/src`.
+- Frontend production build and browser integration tests were not run because frontend dependencies are not installed in this working environment.
 
-However, a complete production verification has not been performed in the original build environment.
-
-Run the remaining integration, production-build and browser checks before deploying the application publicly.
-
-**Status:** Development-stage verification completed; production verification remains pending.
+The profile photo is configured by entering a publicly accessible HTTPS image URL in Admin → Developer info. No image file upload/storage provider was added.

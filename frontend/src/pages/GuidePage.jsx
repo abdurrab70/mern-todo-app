@@ -264,7 +264,7 @@ export default function GuidePage() {
       <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         {/* Page Hero */}
         <div className="rounded-2xl border border-white/[0.075] bg-[#292e38] px-6 py-8 shadow-sm sm:px-9 sm:py-10">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-500">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#B9C9CD]">
             <BookOpen size={16} />
             The Todo guide
           </div>
@@ -295,7 +295,7 @@ export default function GuidePage() {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="rounded-lg px-3 py-2 text-sm text-[#a0a9b8] transition-colors duration-200 hover:bg-[#323845] hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/50"
+                  className="rounded-lg px-3 py-2 text-sm text-[#a0a9b8] transition-colors duration-200 hover:bg-[#323845] hover:text-[#B9C9CD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B9C9CD]/50"
                 >
                   {section.title}
                 </a>
@@ -312,7 +312,7 @@ export default function GuidePage() {
                 className="scroll-mt-5 border-b border-white/[0.075] py-8 last:border-0"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/15 bg-violet-100/10 text-violet-300">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#B9C9CD]/15 bg-[#B9C9CD]/10 text-[#B9C9CD]">
                     <Icon size={19} />
                   </span>
 
@@ -329,10 +329,10 @@ export default function GuidePage() {
 
             {/* Helpful Tip */}
             <div className="mb-8 flex gap-3 rounded-xl border border-white/[0.075] bg-[#323845] p-4 text-sm leading-6 text-[#d8dee9]">
-              <CircleHelp size={18} className="mt-1 shrink-0 text-violet-300" />
+              <CircleHelp size={18} className="mt-1 shrink-0 text-[#B9C9CD]" />
 
               <p>
-                <strong className="font-semibold text-violet-300">Tip:</strong>{" "}
+                <strong className="font-semibold text-[#B9C9CD]">Tip:</strong>{" "}
                 Bookmark this page or open User guide from the navigation
                 whenever you need a refresher.
               </p>

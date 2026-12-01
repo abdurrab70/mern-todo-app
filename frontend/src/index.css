@@ -14,16 +14,16 @@
    --color-text-secondary: #a0a9b8;
 
    --color-accent: #a78bfa;
-   --color-cyan: #A5DDE8;
-   --color-cyan-hover: #B9E9F0;
-   --color-cyan-text: #20323A;
+   --color-cyan: #B9C9CD;
+   --color-cyan-hover: #D0DADD;
+   --color-cyan-text: #263238;
 
    --color-success: #7ccba2;
    --color-warning: #e5b567;
 
    --color-border: rgba(216, 222, 233, 0.09);
    --color-border-strong: rgba(216, 222, 233, 0.15);
-   --color-cyan-border: rgba(165, 221, 232, 0.15);
+   --color-cyan-border: rgba(185, 201, 205, 0.11);
 }
 
 * {
@@ -81,7 +81,7 @@ button:disabled {
 }
 
 ::selection {
-   background: rgba(165, 221, 232, 0.22);
+   background: rgba(185, 201, 205, 0.14);
    color: #e8f8fa;
 }
 

@@ -7,6 +7,9 @@ import {
   serialFromNumber,
   escapeRegex,
   passwordIsStrong,
+  normalizePhone,
+  hashRecoveryPhone,
+  maskRecoveryPhone,
 } from "../src/utils/security.js";
 test("serials are padded without truncating larger IDs", () => {
   assert.equal(serialFromNumber(1), "TODO-0001");
@@ -31,4 +34,13 @@ test("password policy", () => {
   assert.ok(passwordIsStrong("abcdef"));
   assert.equal(passwordIsStrong("weak"), false);
   assert.equal(passwordIsStrong("é".repeat(40) + "A1"), false);
+});
+
+test("recovery phone numbers are normalized, masked and keyed-hashed", () => {
+  process.env.JWT_SECRET = "test-only-secret-with-at-least-32-characters";
+  assert.equal(normalizePhone("+880 171-234 5678"), "8801712345678");
+  assert.equal(normalizePhone("0171-234-5678"), "8801712345678");
+  assert.equal(maskRecoveryPhone("+880 171-234-5678"), "+880 17••••78");
+  assert.equal(hashRecoveryPhone("+880 171-234-5678"), hashRecoveryPhone("8801712345678"));
+  assert.notEqual(hashRecoveryPhone("+880 171-234-5678"), "+8801712345678");
 });

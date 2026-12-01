@@ -27,14 +27,14 @@ export default function OverviewPage() {
         <div className="mx-auto max-w-2xl">
           <Link
             to="/"
-            className="mb-5 inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-[#A0A9B8] transition-colors hover:text-[#D8DEE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+            className="mb-5 inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-[#A0A9B8] transition-colors hover:text-[#D8DEE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B9C9CD]"
           >
             <ArrowLeft size={15} />
             Back to home
           </Link>
 
           <div className="mb-5 flex items-center gap-3">
-            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#323845] text-[#A5DDE8]">
+            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#323845] text-[#B9C9CD]">
               <ChartNoAxesColumnIncreasing size={21} />
             </div>
 
@@ -63,7 +63,7 @@ export default function OverviewPage() {
             <Link
               to="/"
               state={{ openCreateTodo: true }}
-              className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#A5DDE8] px-4 text-sm font-semibold text-[#20323A] transition-colors hover:bg-[#B9E9F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A5DDE8]"
+              className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#B9C9CD] px-4 text-sm font-semibold text-[#263238] transition-colors hover:bg-[#D0DADD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9C9CD]"
             >
               <Plus size={16} />
               Create todo

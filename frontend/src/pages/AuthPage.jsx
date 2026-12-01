@@ -38,6 +38,8 @@ export default function AuthPage({ mode }) {
   );
   const [localError, setLocalError] = useState("");
   const [registration, setRegistration] = useState(null);
+  const [deviceLimit, setDeviceLimit] = useState(null);
+  const [deviceOverrideBusy, setDeviceOverrideBusy] = useState(false);
 
   const [availability, setAvailability] = useState({
     key: "",
@@ -158,12 +160,23 @@ export default function AuthPage({ mode }) {
         setRegistration(data);
       } else {
         await dispatch(login({ username, password, remember })).unwrap();
-
-        navigate(location.state?.from || "/", {
-          replace: true,
-        });
+        setDeviceLimit(null);
+        navigate(location.state?.from || "/", { replace: true });
       }
-    } catch {}
+    } catch (err) {
+      if (err?.code === "DEVICE_LIMIT") { setDeviceLimit(err); setLocalError(err.message); }
+      else if (err?.message) setLocalError(err.message);
+    }
+  }
+
+  async function signOutOtherDevicesAndContinue() {
+    if (!deviceLimit?.deviceToken) return;
+    setDeviceOverrideBusy(true);
+    try {
+      await api.post("/auth/login/force-other-devices", { deviceToken: deviceLimit.deviceToken });
+      window.location.assign(location.state?.from || "/");
+    } catch (err) { setLocalError(errorMessage(err)); setDeviceLimit(null); }
+    finally { setDeviceOverrideBusy(false); }
   }
 
   // Complete registration
@@ -191,7 +204,7 @@ export default function AuthPage({ mode }) {
           ) : (
             <>
               {/* Heading */}
-              <p className="text-xs font-semibold uppercase tracking-[.15em] text-[#A5DDE8]">
+              <p className="text-xs font-semibold uppercase tracking-[.15em] text-[#B9C9CD]">
                 Your space, in focus
               </p>
 
@@ -213,7 +226,7 @@ export default function AuthPage({ mode }) {
                   <div className="relative">
                     <input
                       id="username"
-                      className={`${inputClass} border-0 bg-[#222730] pr-10 focus:ring-2 focus:ring-[#A5DDE8]/20`}
+                      className={`${inputClass} border-0 bg-[#222730] pr-10 focus:ring-2 focus:ring-[#B9C9CD]/20`}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       autoComplete="username"
@@ -319,13 +332,13 @@ export default function AuthPage({ mode }) {
                             String(checked),
                           );
                         }}
-                        className="h-4 w-4 shrink-0 cursor-pointer rounded accent-[#A5DDE8]"
+                        className="h-4 w-4 shrink-0 cursor-pointer rounded accent-[#B9C9CD]"
                       />
                       Remember me
                     </label>
 
                     <Link
-                      className="font-medium text-[#A5DDE8] transition-color hover:underline"
+                      className="font-medium text-[#B9C9CD] transition-color hover:underline"
                       to="/forgot-password"
                     >
                       Forgot password?
@@ -343,11 +356,17 @@ export default function AuthPage({ mode }) {
                   </p>
                 )}
 
+                {deviceLimit?.deviceToken && (
+                  <button type="button" onClick={signOutOtherDevicesAndContinue} disabled={deviceOverrideBusy} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#B9C9CD]/25 bg-[#B9C9CD]/10 px-4 py-2.5 text-sm font-semibold text-[#B9C9CD] hover:bg-[#B9C9CD]/15 disabled:opacity-50">
+                    {deviceOverrideBusy ? <Spinner /> : "Log out all other devices & sign in here"}
+                  </button>
+                )}
+
                 {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`${buttonClass} w-full border-0 shadow-sm shadow-[#A5DDE8]/5`}
+                  className={`${buttonClass} w-full border-0 shadow-sm shadow-[#B9C9CD]/5`}
                 >
                   {loading ? <Spinner /> : <ArrowRight size={16} />}
 
@@ -361,7 +380,7 @@ export default function AuthPage({ mode }) {
                   <span className="inline-flex items-center justify-center gap-1">
                     New here?
                     <Link
-                      className="font-semibold text-[#A5DDE8] transition-colors hover:text-[#B9E9F0] hover:underline"
+                      className="font-semibold text-[#B9C9CD] transition-colors hover:text-[#D0DADD] hover:underline"
                       to="/register"
                     >
                       Create an account
@@ -371,7 +390,7 @@ export default function AuthPage({ mode }) {
                   <>
                     Already have an account?{" "}
                     <Link
-                      className="font-semibold text-[#A5DDE8] transition-colors hover:text-[#B9E9F0] hover:underline"
+                      className="font-semibold text-[#B9C9CD] transition-colors hover:text-[#D0DADD] hover:underline"
                       to="/login"
                     >
                       Sign in

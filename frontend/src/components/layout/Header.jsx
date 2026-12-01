@@ -8,12 +8,15 @@ import {
   LayoutDashboard,
   LogOut,
   Settings,
+  ShieldCheck,
+  UserRound,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { logout } from "../../features/auth/authSlice";
 import { resetTodos } from "../../features/todos/todoSlice";
 import { usePresence } from "../../hooks/usePresence";
+import { api } from "../../services/api";
 
 export default function Header() {
   const dispatch = useDispatch();
@@ -22,6 +25,7 @@ export default function Header() {
 
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const ref = useRef(null);
   const { mounted, visible } = usePresence(open);
@@ -31,6 +35,12 @@ export default function Header() {
 
   const dashboardActive = location.pathname === "/";
   const guideActive = location.pathname === "/guide";
+
+  useEffect(() => {
+    let active = true;
+    api.get("/admin/me").then(() => { if (active) setIsAdmin(true); }).catch(() => { if (active) setIsAdmin(false); });
+    return () => { active = false; };
+  }, [user?.id]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -72,9 +82,9 @@ export default function Header() {
   }
 
   const navClass = (active) =>
-    `inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors duration-150 sm:px-3.5 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 motion-reduce:transition-none ${
+    `inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors duration-150 sm:px-3.5 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9C9CD] motion-reduce:transition-none ${
       active
-        ? "bg-[#A5DDE8]/10 text-[#A5DDE8]"
+        ? "bg-[#B9C9CD]/10 text-[#B9C9CD]"
         : "text-[#A0A9B8] hover:bg-white/[.045] hover:text-[#D8DEE9]"
     }`;
 
@@ -87,7 +97,7 @@ export default function Header() {
           aria-label="todo home"
           className="group order-1 mr-1 flex shrink-0 items-center gap-2 sm:mr-2"
         >
-          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-300 to-cyan-600 text-white shadow-sm shadow-violet-950/20 transition-colors duration-200 motion-reduce:transition-none">
+          <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#B9C9CD] to-[#899DA3] text-[#263238] shadow-sm shadow-[#B9C9CD]/10 transition-colors duration-200 motion-reduce:transition-none">
             <ClipboardCheck size={21} strokeWidth={2.2} />
           </span>
 
@@ -104,13 +114,13 @@ export default function Header() {
             aria-haspopup="true"
             aria-label="Open account menu"
             onClick={() => setOpen((previous) => !previous)}
-            className={`flex h-10 items-center gap-2 rounded-xl border px-1.5 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:px-2 ${
+            className={`flex h-10 items-center gap-2 rounded-xl border px-1.5 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9C9CD] sm:px-2 ${
               open
-                ? "border-violet-400/25 bg-violet-400/10"
+                ? "border-[#B9C9CD]/25 bg-[#B9C9CD]/10"
                 : "border-transparent hover:border-white/[.07] hover:bg-white/[.04]"
             }`}
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-violet-300/15 bg-violet-400/10 text-sm font-bold text-violet-200">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-[#B9C9CD]/15 bg-[#B9C9CD]/10 text-sm font-bold text-[#B9C9CD]">
               {initial}
             </span>
 
@@ -136,7 +146,7 @@ export default function Header() {
               }`}
             >
               <div className="flex items-center gap-3 border-b border-white/[.07] px-3 py-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-violet-300/15 bg-violet-400/10 text-sm font-bold text-violet-200">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#B9C9CD]/15 bg-[#B9C9CD]/10 text-sm font-bold text-[#B9C9CD]">
                   {initial}
                 </span>
 
@@ -158,6 +168,17 @@ export default function Header() {
                   Account settings
                 </Link>
 
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#B9C9CD] transition-colors hover:bg-[#B9C9CD]/[.08]"
+                  >
+                    <ShieldCheck size={16} className="shrink-0" />
+                    Admin dashboard
+                  </Link>
+                )}
+
                 <Link
                   to="/guide"
                   onClick={() => setOpen(false)}
@@ -167,6 +188,11 @@ export default function Header() {
                   User guide
                 </Link>
               </div>
+
+              <Link to="/about-developer" onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#c3cad6] transition-colors hover:bg-white/[.055] hover:text-[#e1e6ef]">
+                <UserRound size={16} className="shrink-0 text-[#B9C9CD]" />
+                Developer information
+              </Link>
 
               <div className="my-1 border-t border-white/[.07]" />
 
@@ -196,6 +222,13 @@ export default function Header() {
             <LayoutDashboard size={15} />
             Dashboard
           </Link>
+
+          {isAdmin && (
+            <Link to="/admin" aria-current={location.pathname.startsWith("/admin") ? "page" : undefined} className={navClass(location.pathname.startsWith("/admin"))}>
+              <ShieldCheck size={15} />
+              Admin
+            </Link>
+          )}
 
           <Link
             to="/guide"

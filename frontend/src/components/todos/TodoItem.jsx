@@ -12,16 +12,16 @@ import {
 } from "lucide-react";
 
 const priorityStyle = {
-  Low: "border-[#596272]/40 bg-[#454c59]/30 text-[#c3cad6]",
-  Medium: "border-sky-400/15 bg-sky-400/[.09] text-sky-300",
-  High: "border-amber-400/15 bg-amber-400/[.09] text-[#e5b567]",
-  Urgent: "border-rose-400/15 bg-rose-400/[.09] text-[#ef9a9e]",
+  Low: "border-[#B9C9CD]/10 bg-[#B9C9CD]/[.035] text-[#AEBBC0]",
+  Medium: "border-[#B9C9CD]/15 bg-[#B9C9CD]/[.055] text-[#B9C9CD]",
+  High: "border-[#B9C9CD]/20 bg-[#B9C9CD]/[.075] text-[#C4D0D3]",
+  Urgent: "border-[#B9C9CD]/25 bg-[#B9C9CD]/[.095] text-[#D0DADD]",
 };
 
 const statusStyle = {
-  Pending: "border-[#596272]/40 bg-[#454c59]/30 text-[#c3cad6]",
-  "In Progress": "border-blue-400/15 bg-blue-400/[.09] text-blue-300",
-  Done: "border-emerald-400/15 bg-emerald-400/[.09] text-[#7ccba2]",
+  Pending: "border-[#B9C9CD]/10 bg-[#B9C9CD]/[.035] text-[#AEBBC0]",
+  "In Progress": "border-[#B9C9CD]/17 bg-[#B9C9CD]/[.06] text-[#B9C9CD]",
+  Done: "border-[#B9C9CD]/22 bg-[#B9C9CD]/[.08] text-[#D0DADD]",
 };
 
 export default function TodoItem({
@@ -186,7 +186,7 @@ export default function TodoItem({
           type="button"
           aria-label={`View details for ${todo.title}`}
           onClick={() => setShowDetails(true)}
-          className="grid h-9 w-9 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-[#323845] hover:text-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 sm:h-10 sm:w-10"
+          className="grid h-9 w-9 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-[#323845] hover:text-[#B9C9CD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9C9CD] sm:h-10 sm:w-10"
         >
           <Eye size={18} />
         </button>
@@ -202,7 +202,7 @@ export default function TodoItem({
             aria-label={`Actions for ${todo.title}`}
             aria-expanded={open}
             onClick={() => setOpen((prev) => !prev)}
-            className="grid h-9 w-9 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-[#323845] hover:text-[#e1e6ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 sm:h-10 sm:w-10"
+            className="grid h-9 w-9 place-items-center rounded-lg text-[#929dad] transition-colors hover:bg-[#323845] hover:text-[#e1e6ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9C9CD] sm:h-10 sm:w-10"
           >
             <MoreHorizontal size={20} />
           </button>
@@ -257,7 +257,7 @@ export default function TodoItem({
                 id={`status-${todo._id}`}
                 value={todo.status}
                 onChange={(e) => change(onStatus, e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#454c59] bg-[#222730] px-2 py-2 text-sm text-[#d8dee9] outline-none focus:border-violet-400"
+                className="mt-1 w-full rounded-lg border border-[#454c59] bg-[#222730] px-2 py-2 text-sm text-[#d8dee9] outline-none focus:border-[#B9C9CD]"
               >
                 {["Pending", "In Progress", "Done"].map((x) => (
                   <option key={x}>{x}</option>
@@ -276,7 +276,7 @@ export default function TodoItem({
                 id={`priority-${todo._id}`}
                 value={todo.priority}
                 onChange={(e) => change(onPriority, e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#454c59] bg-[#222730] px-2 py-2 text-sm text-[#d8dee9] outline-none focus:border-violet-400"
+                className="mt-1 w-full rounded-lg border border-[#454c59] bg-[#222730] px-2 py-2 text-sm text-[#d8dee9] outline-none focus:border-[#B9C9CD]"
               >
                 {["Low", "Medium", "High", "Urgent"].map((x) => (
                   <option key={x}>{x}</option>
@@ -316,7 +316,7 @@ export default function TodoItem({
           >
             <header className="flex shrink-0 items-start justify-between gap-4 border-b border-white/[.075] px-4 py-4 sm:px-5">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#A5DDE8]">
+                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#B9C9CD]">
                   Todo details
                 </p>
 
@@ -332,7 +332,7 @@ export default function TodoItem({
                 type="button"
                 aria-label="Close todo details"
                 onClick={() => setShowDetails(false)}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#a0a9b8] transition-colors hover:bg-white/[.06] hover:text-[#e1e6ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#a0a9b8] transition-colors hover:bg-white/[.06] hover:text-[#e1e6ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9C9CD]"
               >
                 <X size={19} />
               </button>
@@ -408,7 +408,7 @@ export default function TodoItem({
               <button
                 type="button"
                 onClick={() => setShowDetails(false)}
-                className="inline-flex min-h-9 items-center justify-center rounded-lg border border-[#596272] px-3.5 py-2 text-sm font-medium text-[#d8dee9] transition-colors hover:bg-white/[.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+                className="inline-flex min-h-9 items-center justify-center rounded-lg border border-[#596272] px-3.5 py-2 text-sm font-medium text-[#d8dee9] transition-colors hover:bg-white/[.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9C9CD]"
               >
                 Close
               </button>
@@ -419,7 +419,7 @@ export default function TodoItem({
                   setShowDetails(false);
                   onEdit(todo);
                 }}
-                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-violet-400/20 bg-[#A8DDE8] px-3.5 py-2 text-sm font-semibold text-[#171521] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-[#B9C9CD]/20 bg-[#B9C9CD] px-3.5 py-2 text-sm font-semibold text-[#263238] hover:bg-[#D0DADD] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9C9CD]"
               >
                 <Pencil size={14} />
                 Edit todo

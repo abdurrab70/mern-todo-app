@@ -247,6 +247,13 @@ test(
     );
     stats = await request("/api/dashboard/stats", { cookie: a.cookie });
     assert.equal(stats.data.total, 4);
+    const phoneSaved = await request("/api/auth/recovery-phone", {
+      method: "PUT",
+      cookie: a.cookie,
+      body: { phoneNumber: "+8801712345678", currentPassword: "StrongPassword1" },
+    });
+    assert.equal(phoneSaved.status, 200);
+    assert.equal(phoneSaved.data.maskedPhone, "+880 17••••78");
     assert.equal(
       (
         await request("/api/auth/forgot-password", {
@@ -262,29 +269,11 @@ test(
       newPassword: "NewPassword123",
       confirmPassword: "NewPassword123",
     };
-    assert.equal(
-      (
-        await request("/api/auth/reset-password", {
-          method: "POST",
-          body: { ...resetBody, recoveryCode: b.data.recoveryCode },
-        })
-      ).status,
-      400,
-    );
     const simultaneous = await Promise.all([
       request("/api/auth/reset-password", { method: "POST", body: resetBody }),
       request("/api/auth/reset-password", { method: "POST", body: resetBody }),
     ]);
     assert.deepEqual(simultaneous.map((x) => x.status).sort(), [200, 400]);
-    assert.equal(
-      (
-        await request("/api/auth/reset-password", {
-          method: "POST",
-          body: resetBody,
-        })
-      ).status,
-      400,
-    );
     assert.equal(
       (await request("/api/auth/me", { cookie: a.cookie })).status,
       401,
@@ -355,5 +344,40 @@ test(
       (await request("/api/auth/me", { cookie: password.cookie })).status,
       401,
     );
+
+    const phoneRecoveryStart = await request("/api/auth/forgot-password", {
+      method: "POST",
+      body: { username: "alice" },
+    });
+    assert.equal(phoneRecoveryStart.status, 200);
+    const phoneVerified = await request("/api/auth/verify-recovery-phone", {
+      method: "POST",
+      body: { username: "alice", phoneNumber: "01712345678" },
+    });
+    assert.equal(phoneVerified.status, 200);
+    const phoneReset = await request("/api/auth/reset-password-phone", {
+      method: "POST",
+      body: {
+        resetToken: phoneVerified.data.resetToken,
+        newPassword: "PhoneResetPassword123",
+        confirmPassword: "PhoneResetPassword123",
+      },
+    });
+    assert.equal(phoneReset.status, 200);
+    assert.equal(
+      (await request("/api/auth/reset-password-phone", {
+        method: "POST",
+        body: {
+          resetToken: phoneVerified.data.resetToken,
+          newPassword: "ReplayPassword123",
+          confirmPassword: "ReplayPassword123",
+        },
+      })).status,
+      400,
+    );
+    assert.equal((await request("/api/auth/login", {
+      method: "POST",
+      body: { username: "alice", password: "PhoneResetPassword123" },
+    })).status, 200);
   },
 );

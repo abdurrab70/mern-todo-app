@@ -11,6 +11,10 @@ export const registerValidation = [registrationUsername(), password('password'),
 const loginError = 'Invalid credentials. Please try again.';
 export const loginValidation = [body('username').isString().withMessage(loginError).bail().trim().isLength({ min: 1, max: 32 }).withMessage(loginError).bail().toLowerCase(), body('password').isString().withMessage(loginError).bail().isLength({ min: 1, max: 72 }).withMessage(loginError).bail().custom(s => Buffer.byteLength(s, 'utf8') <= 72).withMessage(loginError), body('remember').optional().isBoolean()];
 export const forgotValidation = [username()];
-export const resetValidation = [username(),body('recoveryCode').custom(validRecoveryCode).withMessage('Enter a valid recovery code.'),password('newPassword'),body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];
+export const resetValidation = [body('username').optional().isString().trim().isLength({min:3,max:32}).toLowerCase(),body('recoveryCode').custom(validRecoveryCode).withMessage('Enter a valid recovery code.'),password('newPassword'),body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];
 export const passwordValidation = [current(), password('newPassword'), body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];
 export const rotateValidation = [current()];
+const phoneField = field => body(field).isString().bail().trim().matches(/^\+?[0-9().\s-]{7,24}$/).withMessage('Enter a valid phone number.').bail().custom(value => value.replace(/[^0-9]/g, '').length >= 10 && value.replace(/[^0-9]/g, '').length <= 15).withMessage('Phone number must contain 10 to 15 digits.');
+export const recoveryPhoneValidation = [current(), phoneField('phoneNumber')];
+export const verifyRecoveryPhoneValidation = [username(), phoneField('phoneNumber')];
+export const phoneResetValidation = [body('resetToken').isString().isLength({ min: 20, max: 4096 }), password('newPassword'), body('confirmPassword').custom((v,{req}) => v === req.body.newPassword).withMessage('Passwords do not match.')];
