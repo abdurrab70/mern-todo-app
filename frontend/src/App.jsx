@@ -20,6 +20,7 @@ import OverviewPage from "./pages/OverviewPage";
 import AdminPage from "./pages/AdminPage";
 import DeveloperInfoPage from "./pages/DeveloperInfoPage";
 
+import Footer from "./components/layout/Footer";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import { Spinner } from "./components/common/Controls";
 
@@ -125,7 +126,15 @@ export default function App() {
         }}
       >
         <div className="min-h-screen bg-[#22262e] text-[#d8dee9] antialiased">
-          <AppRoutes />
+          {/* Scrollable page content */}
+          <main className="pb-20">
+            <AppRoutes />
+          </main>
+
+          {/* Fixed footer */}
+          <div className="fixed bottom-0 left-0 z-40 w-full">
+            <Footer className="w-full border-t border-white/[0.06] bg-[#1F232B] px-4 py-4" />
+          </div>
 
           <Toaster
             position="top-right"
