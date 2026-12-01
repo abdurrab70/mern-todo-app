@@ -36,7 +36,7 @@ export default function DeveloperInfoPage() {
         </Link>
 
         <div className="mt-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#9EAFB3]">About this project</p>
+          {/* <p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#9EAFB3]">About this project</p> */}
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#E1E6EF] sm:text-3xl">Developer information</h1>
           <p className={`mt-2 text-sm leading-6 ${muted}`}>The person behind the design and development of this application.</p>
         </div>
