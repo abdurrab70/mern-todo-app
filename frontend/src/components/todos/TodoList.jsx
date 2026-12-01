@@ -65,7 +65,7 @@ export default function TodoList({ onEdit, onDelete, onStatus, onPriority }) {
           </div>
 
           <p className="hidden text-xs text-[#929dad] sm:block">
-            Double-click a todo to edit
+            Double-click to edit
           </p>
         </div>
 

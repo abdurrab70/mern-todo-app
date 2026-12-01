@@ -204,11 +204,11 @@ export default function AuthPage({ mode }) {
           ) : (
             <>
               {/* Heading */}
-              <p className="text-xs font-semibold uppercase tracking-[.15em] text-[#B9C9CD]">
-                Your space, in focus
+              <p className="text-xs font-semibold uppercase tracking-[.15em] text-[#B9C9CD] text-center">
+                Your work, in focus
               </p>
 
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#e6edf3]">
+              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#e6edf3] text-center">
                 {mode === "login" ? "Welcome back" : "Create your account"}
               </h1>
 
