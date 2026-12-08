@@ -22,7 +22,7 @@ import DeveloperInfoPage from "./pages/DeveloperInfoPage";
 
 import Footer from "./components/layout/Footer";
 import ErrorBoundary from "./components/common/ErrorBoundary";
-import { Spinner } from "./components/common/Controls";
+import AppLoader from "./components/common/AppLoader";
 
 function Protected({ children }) {
   const user = useSelector((s) => s.auth.user);
@@ -44,11 +44,7 @@ function AppRoutes() {
   }, [dispatch]);
 
   if (!initialized) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#22262e] text-[#B9C9CD]">
-        <Spinner />
-      </div>
-    );
+    return <AppLoader />;
   }
 
   return (
@@ -129,7 +125,7 @@ function AppLayout() {
 
       {/* Fixed footer - authenticated users only */}
       {initialized && user && (
-        <footer className="fixed bottom-0 left-0 z-40 w-full border-t border-white/[0.06] bg-[#1F232B] px-4 py-4">
+        <footer className="fixed bottom-0 left-0 z-40 w-full bg-[#1F232B] px-4 py-4">
           <Footer />
         </footer>
       )}

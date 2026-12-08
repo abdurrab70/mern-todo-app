@@ -37,3 +37,13 @@ Then test the settings navigation and each action on desktop and mobile. Also ru
 - Frontend production build and browser integration tests were not run because frontend dependencies are not installed in this working environment.
 
 The profile photo is configured by entering a publicly accessible HTTPS image URL in Admin → Developer info. No image file upload/storage provider was added.
+
+
+## Independent frontend/backend setup and startup loader
+
+- Removed the root workspace `package.json` and root `package-lock.json`; frontend and backend keep their own `package.json` files and scripts.
+- Removed the obsolete root smoke-test file.
+- Updated the README with separate install, local development, test, build and deployment instructions for each application.
+- Added a branded full-screen startup loader for the authentication bootstrap state. The small `Spinner` remains unchanged for buttons and inline actions.
+- Kept the existing API routes, authentication flow, Redux state and backend implementation unchanged.
+- Frontend production build was not run in this environment because frontend dependencies are not installed. Run `npm install` and `npm run build` from `frontend`, and run `npm install` and `npm test` from `backend` before deployment.
