@@ -8,7 +8,6 @@ import {
   useLocation,
 } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-import { ListTodo } from "lucide-react";
 
 import { bootstrap } from "./features/auth/authSlice";
 
@@ -23,6 +22,7 @@ import DeveloperInfoPage from "./pages/DeveloperInfoPage";
 
 import Footer from "./components/layout/Footer";
 import ErrorBoundary from "./components/common/ErrorBoundary";
+import AppLoader from "./components/common/AppLoader";
 
 function Protected({ children }) {
   const user = useSelector((s) => s.auth.user);
@@ -44,36 +44,7 @@ function AppRoutes() {
   }, [dispatch]);
 
   if (!initialized) {
-    return (
-      <div
-        className="flex min-h-screen items-center justify-center bg-[#22262e] px-5 text-[#D8DEE9]"
-        role="status"
-        aria-live="polite"
-        aria-label="Loading your workspace"
-      >
-        <div className="flex flex-col items-center text-center">
-          <div className="relative mb-5 grid h-[76px] w-[76px] place-items-center">
-            <span className="absolute inset-0 animate-spin rounded-full border-2 border-[#B9C9CD]/15 border-t-[#B9C9CD] motion-reduce:animate-none" />
-            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[#B9C9CD]/10 bg-[#292E38] shadow-[0_8px_30px_rgba(0,0,0,0.18)]">
-              <ListTodo size={26} strokeWidth={1.8} className="text-[#B9C9CD]" />
-            </span>
-          </div>
-
-          <p className="text-base font-semibold tracking-wide text-[#D8DEE9]">
-            Todo
-          </p>
-          <p className="mt-1.5 text-sm text-[#A0A9B8]">
-            Preparing your workspace
-          </p>
-
-          <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B9C9CD]/50 [animation-delay:0ms]" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B9C9CD]/70 [animation-delay:180ms]" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B9C9CD] [animation-delay:360ms]" />
-          </div>
-        </div>
-      </div>
-    );
+    return <AppLoader />;
   }
 
   return (
@@ -148,12 +119,16 @@ function AppLayout() {
   return (
     <div className="min-h-screen bg-[#22262e] text-[#d8dee9] antialiased">
       {/* Main page content */}
-      <main className={user && initialized ? "pb-20" : ""}>
+      <main className={user && initialized ? "pb-16" : ""}>
         <AppRoutes />
       </main>
 
       {/* Fixed footer - authenticated users only */}
-      {initialized && user && <Footer />}
+      {initialized && user && (
+        <footer className="fixed bottom-0 left-0 z-40 w-full bg-[#1F232B] px-4 py-4">
+          <Footer />
+        </footer>
+      )}
 
       <Toaster
         position="top-right"
